@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi CV & Portfolio - Windows XP</title>
+  <title>Akil Espadas Jiménez - Portfolio OS (Windows XP)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tahoma&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Tahoma&family=Fira+Code:wght@400;700&display=swap');
     
     body {
       font-family: Tahoma, 'Segoe UI', sans-serif;
@@ -14,7 +14,6 @@
       overflow: hidden;
       margin: 0;
       padding: 0;
-      /* Imagen real del fondo de Windows XP */
       background-image: url('fondo.jpg');
       background-size: cover;
       background-position: center;
@@ -24,14 +23,37 @@
       width: 100vw;
     }
 
+    /* Animaciones de Ventanas y Elementos */
+    @keyframes xpWindowOpen {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes floatAssistant {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
     .xp-window {
       background: #ece9d8;
       border: 3px solid #0058e6;
       border-radius: 8px 8px 0 0;
-      box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+      box-shadow: 3px 3px 15px rgba(0,0,0,0.55);
       position: absolute;
       display: flex;
       flex-direction: column;
+      animation: xpWindowOpen 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: width 0.15s ease, height 0.15s ease;
+    }
+
+    .xp-window.maximized {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: calc(100vh - 36px) !important;
+      max-width: 100vw !important;
+      max-height: calc(100vh - 36px) !important;
+      border-radius: 0;
     }
 
     .xp-titlebar {
@@ -42,7 +64,7 @@
       align-items: center;
       color: white;
       font-weight: bold;
-      font-size: 16px;
+      font-size: 15px;
       text-shadow: 1px 1px 1px #0f1089;
       cursor: grab;
     }
@@ -51,29 +73,49 @@
       cursor: grabbing;
     }
 
-    .xp-close-btn {
-      background: linear-gradient(to bottom, #e37e6f 0%, #d85c46 50%, #ce3b21 50%, #c41e00 100%);
+    .xp-win-btn {
+      background: linear-gradient(to bottom, #3b82f6 0%, #2563eb 50%, #1d4ed8 50%, #1e40af 100%);
       border: 1px solid white;
       border-radius: 3px;
       color: white;
       font-weight: bold;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       display: flex;
       justify-content: center;
       align-items: center;
       cursor: pointer;
       box-shadow: 0 1px 2px rgba(0,0,0,0.3);
       font-family: sans-serif;
-      font-size: 16px;
-    }
-    
-    .xp-close-btn:active {
-      background: linear-gradient(to bottom, #c41e00 0%, #ce3b21 50%, #d85c46 50%, #e37e6f 100%);
+      font-size: 13px;
     }
 
+    .xp-win-btn:hover { filter: brightness(1.15); }
+    .xp-win-btn:active { transform: translateY(1px); }
+
+    .xp-close-btn {
+      background: linear-gradient(to bottom, #e37e6f 0%, #d85c46 50%, #ce3b21 50%, #c41e00 100%);
+      border: 1px solid white;
+      border-radius: 3px;
+      color: white;
+      font-weight: bold;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    
+    .xp-close-btn:hover { filter: brightness(1.15); }
+    .xp-close-btn:active { transform: translateY(1px); }
+
+    /* Barra de tareas */
     .xp-taskbar {
-      background: linear-gradient(to bottom, #245edb 0%, #3f8cf3 9%, #245edb 18%, #245edb 92%, #333 100%);
+      background: linear-gradient(to bottom, #245edb 0%, #3f8cf3 9%, #245edb 18%, #245edb 92%, #1941a5 100%);
       border-top: 1px solid #0f2cb0;
       position: fixed;
       bottom: 0;
@@ -83,6 +125,7 @@
       z-index: 99990;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
     .xp-start-btn {
@@ -99,13 +142,48 @@
       align-items: center;
       cursor: pointer;
       font-size: 18px;
+      flex-shrink: 0;
     }
 
-    .xp-start-btn:active {
-      background: linear-gradient(to bottom, #227015 0%, #298c19 50%, #3cae27 90%, #349c25 100%);
+    .xp-start-btn:hover { filter: brightness(1.08); }
+    .xp-start-btn:active { background: linear-gradient(to bottom, #227015 0%, #298c19 50%, #3cae27 90%, #349c25 100%); }
+
+    .taskbar-tab {
+      background: linear-gradient(to bottom, #3c81f3 0%, #2563eb 100%);
+      border: 1px solid #10389c;
+      border-radius: 3px;
+      color: white;
+      font-size: 12px;
+      padding: 4px 12px;
+      max-width: 175px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.1s ease;
     }
 
-    ::-webkit-scrollbar { width: 18px; }
+    .taskbar-tab:hover {
+      filter: brightness(1.1);
+    }
+
+    .taskbar-tab.active-tab {
+      background: linear-gradient(to bottom, #16378c 0%, #1e4ed8 100%);
+      box-shadow: inset 1px 1px 4px rgba(0,0,0,0.75);
+      border-color: #0b2265;
+      font-weight: bold;
+    }
+
+    .taskbar-tab.minimized-tab {
+      opacity: 0.88;
+      background: linear-gradient(to bottom, #3574e2 0%, #1e4fb8 100%);
+    }
+
+    ::-webkit-scrollbar { width: 16px; }
     ::-webkit-scrollbar-track { background: #f1ebd8; border-left: 1px solid #d4d0c8; }
     ::-webkit-scrollbar-thumb { background: #c2c6de; border: 1px solid #9496b5; border-radius: 2px; }
 
@@ -113,24 +191,39 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 80px;
+      width: 84px;
       cursor: pointer;
       text-align: center;
-      position: absolute; /* Para permitir Drag & Drop */
+      position: absolute;
       z-index: 10;
+      padding: 4px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: transform 0.1s ease;
+    }
+
+    .desktop-icon:hover {
+      background-color: rgba(49, 106, 197, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .desktop-icon.selected {
+      background-color: rgba(49, 106, 197, 0.55);
+      border: 1px dotted #fff;
     }
 
     .desktop-icon-text {
       color: white;
-      font-size: 13px;
-      text-shadow: 1px 1px 2px black;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px black, 0 0 4px black;
       margin-top: 4px;
-      padding: 2px 4px;
+      padding: 1px 4px;
       border-radius: 2px;
+      line-height: 1.2;
     }
 
-    .desktop-icon:hover .desktop-icon-text {
-      background-color: rgba(49, 106, 197, 0.7);
+    .desktop-icon.selected .desktop-icon-text {
+      background-color: #0b61ff;
     }
     
     .window-content {
@@ -140,133 +233,359 @@
       flex: 1;
       overflow-y: auto;
       padding: 24px;
-      font-size: 16px; /* Letra más grande por defecto */
+      font-size: 16px;
       line-height: 1.6;
+      user-select: text;
+    }
+
+    /* Cuadro de selección del escritorio */
+    #selection-box {
+      position: absolute;
+      border: 1px solid #3399ff;
+      background-color: rgba(51, 153, 255, 0.25);
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+
+    /* Asistente XP */
+    #xp-assistant {
+      animation: floatAssistant 3.2s ease-in-out infinite;
+    }
+
+    /* Barras de habilidades animadas */
+    .skill-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Terminal Font */
+    .font-terminal {
+      font-family: 'Fira Code', 'Consolas', monospace;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. PANTALLA DE BIENVENIDA (Con z-index altísimo para el botón de inicio) -->
-  <div id="welcome-screen" class="fixed inset-0 flex items-center justify-center bg-black/60 backdrop-blur-md" style="z-index: 99999;">
-    <div class="xp-window w-[95%] sm:w-[700px] max-w-full" style="position: relative;">
+  <!-- 1. PANTALLA DE BIENVENIDA / LOGIN XP -->
+  <div id="welcome-screen" class="fixed inset-0 flex items-center justify-center bg-black/65 backdrop-blur-md" style="z-index: 99999;">
+    <div class="xp-window w-[95%] sm:w-[740px] max-w-full" style="position: relative;">
       <div class="xp-titlebar">
-        <span>Sistema - Perfil Profesional</span>
+        <span class="flex items-center gap-2">
+          <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" class="w-5 h-5">
+          Microsoft Windows XP - Sesión de Akil Espadas Jiménez
+        </span>
       </div>
       <div class="window-content flex flex-col sm:flex-row gap-8 items-center sm:items-start p-8 bg-[#ece9d8]">
-        <img src="fotoCV.jpeg" alt="Akil" class="w-48 h-48 object-cover border-4 border-gray-400 shadow-lg rounded">
+        <div class="flex flex-col items-center shrink-0">
+          <div class="p-1 bg-gradient-to-b from-orange-400 to-amber-600 rounded shadow-lg">
+            <img src="fotoCV.jpeg" alt="Akil" class="w-44 h-44 object-cover border-2 border-white rounded-sm">
+          </div>
+          <span class="mt-3 px-3 py-1 bg-green-100 border border-green-500 text-green-800 text-xs font-bold rounded-full flex items-center gap-1.5">
+            <span class="w-2 h-2 bg-green-600 rounded-full animate-ping"></span> Disponible para trabajar
+          </span>
+        </div>
         <div class="text-base text-gray-900 leading-relaxed">
-          <h2 class="font-bold text-3xl mb-3 text-blue-900 drop-shadow-sm">Akil Espadas Jiménez</h2>
-          <p class="mb-4 text-lg">Estudiante de último año de Ingeniería Informática con una <strong>fuerte vocación hacia la Ciberseguridad</strong>. Destaco por mi carácter templado, lo que me permite mantener la calma absoluta y encontrar soluciones óptimas ante la frustración, presión o fallos técnicos críticos.</p>
-          <p class="mb-4 text-lg">Busco mi primera oportunidad en un entorno profesional real para aportar mi actitud proactiva, mi altísima capacidad para trabajar en equipo y mi firme voluntad de aprendizaje continuo en el sector IT.</p>
-          <div class="flex justify-end mt-6">
-            <button onclick="document.getElementById('welcome-screen').style.display='none'" class="px-8 py-3 border-2 border-gray-600 bg-gray-200 shadow-md hover:bg-gray-300 font-bold text-lg active:translate-y-[2px]">Entrar al Escritorio</button>
+          <h2 class="font-bold text-3xl mb-1 text-blue-900 drop-shadow-sm">Akil Espadas Jiménez</h2>
+          <p class="text-sm font-bold text-blue-700 mb-3">🛡️ Ingeniería Informática (4º Año) • Especialización en Ciberseguridad</p>
+          <p class="mb-3 text-base">Estudiante de último año de Ingeniería Informática con una <strong>fuerte vocación hacia la Ciberseguridad</strong>. Destaco por mi carácter templado, lo que me permite mantener la calma absoluta y encontrar soluciones óptimas ante la frustración, presión o fallos técnicos críticos.</p>
+          <p class="mb-4 text-base">Busco mi primera oportunidad en un entorno profesional real para aportar mi actitud proactiva, mi altísima capacidad para trabajar en equipo y mi firme voluntad de aprendizaje continuo en el sector IT.</p>
+          <div class="flex flex-wrap justify-between items-center gap-4 mt-6 pt-4 border-t border-gray-300">
+            <span class="text-xs text-gray-600 italic">💡 Consejo: Haz doble clic en los iconos o prueba Akil Defender.</span>
+            <button onclick="enterDesktop()" class="px-8 py-2.5 border-2 border-blue-800 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-md hover:from-blue-400 hover:to-blue-600 font-bold text-lg rounded active:translate-y-[2px] cursor-pointer">
+              Entrar al Escritorio ➡️
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2. ESCRITORIO Y SUS ICONOS (Draggables) -->
-  <div id="desktop" class="absolute inset-0 p-4 h-[calc(100vh-36px)]">
-    
-    <!-- Easter Egg: Papelera -->
+  <!-- 2. ESCRITORIO Y SUS ICONOS -->
+  <div id="desktop" class="absolute inset-0 p-4 h-[calc(100vh-36px)] overflow-hidden">
+    <div id="selection-box"></div>
+
+    <!-- Columna 1 -->
     <div class="desktop-icon" id="icon-papelera" style="top: 20px; left: 20px;">
       <img src="https://win98icons.alexmeub.com/icons/png/recycle_bin_empty-4.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text">Papelera</span>
     </div>
 
-    <!-- Iconos Primera Columna -->
-    <div class="desktop-icon" data-win="sobre-mi" style="top: 130px; left: 20px;">
+    <div class="desktop-icon" data-win="sobre-mi" style="top: 125px; left: 20px;">
       <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text">Sobre_Mi.txt</span>
     </div>
 
-    <div class="desktop-icon" data-win="experiencia" style="top: 240px; left: 20px;">
+    <div class="desktop-icon" data-win="experiencia" style="top: 230px; left: 20px;">
       <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text">Experiencia.txt</span>
     </div>
 
-    <div class="desktop-icon" data-win="educacion" style="top: 350px; left: 20px;">
+    <div class="desktop-icon" data-win="educacion" style="top: 335px; left: 20px;">
       <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text">Educacion.txt</span>
     </div>
     
-    <div class="desktop-icon" data-win="habilidades" style="top: 460px; left: 20px;">
+    <div class="desktop-icon" data-win="habilidades" style="top: 440px; left: 20px;">
       <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text">Habilidades.txt</span>
     </div>
 
-    <!-- Iconos Segunda Columna -->
-    <div class="desktop-icon" data-win="proyectos" style="top: 20px; left: 130px;">
+    <!-- Columna 2 -->
+    <div class="desktop-icon" data-win="proyectos" style="top: 20px; left: 125px;">
       <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
-      <span class="desktop-icon-text">MIS_PROYECTOS</span>
+      <span class="desktop-icon-text font-bold">MIS_PROYECTOS</span>
     </div>
     
-    <div class="desktop-icon" data-win="contacto" style="top: 130px; left: 130px;">
-      <img src="https://win98icons.alexmeub.com/icons/png/file_lines-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
-      <span class="desktop-icon-text">Contacto.txt</span>
+    <div class="desktop-icon" data-win="terminal" style="top: 125px; left: 125px;">
+      <img src="https://win98icons.alexmeub.com/icons/png/console_prompt-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
+      <span class="desktop-icon-text font-bold text-green-300">Terminal_Sec.exe</span>
     </div>
 
-    <div class="desktop-icon" data-win="descarga-cv" style="top: 240px; left: 130px;">
+    <div class="desktop-icon" data-win="descarga-cv" style="top: 230px; left: 125px;">
       <img src="https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text font-bold text-yellow-300">Descargar_CV</span>
     </div>
 
-    <div class="desktop-icon" data-win="akil" style="top: 350px; left: 130px;">
+    <div class="desktop-icon" data-win="akil" style="top: 335px; left: 125px;">
       <img src="https://win98icons.alexmeub.com/icons/png/application_executable_0-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
       <span class="desktop-icon-text font-bold">Akil.exe</span>
+    </div>
+
+    <div class="desktop-icon" data-win="contacto" style="top: 440px; left: 125px;">
+      <img src="https://win98icons.alexmeub.com/icons/png/envelope_closed-0.png" class="w-12 h-12 mb-1 drop-shadow-md pointer-events-none">
+      <span class="desktop-icon-text">Contacto.txt</span>
+    </div>
+
+    <!-- WIDGET DE ESCRITORIO -->
+    <div id="desktop-widget" class="hidden md:block absolute top-5 right-5 w-[310px] bg-[#ece9d8]/95 border-2 border-[#0058e6] rounded-t-lg shadow-xl z-10 backdrop-blur-sm">
+      <div class="bg-gradient-to-r from-[#0058e6] to-[#3a93ff] text-white text-xs font-bold px-3 py-1.5 flex justify-between items-center rounded-t">
+        <span>📌 Panel Rápido - Akil OS</span>
+        <span class="cursor-pointer hover:text-yellow-300" onclick="document.getElementById('desktop-widget').style.display='none'" title="Ocultar gadget">✕</span>
+      </div>
+      <div class="p-3.5 text-xs text-gray-800 space-y-3">
+        <div class="flex items-center gap-3 border-b border-gray-300 pb-2.5">
+          <img src="fotoCV.jpeg" class="w-12 h-12 rounded object-cover border border-blue-600">
+          <div>
+            <div class="font-bold text-sm text-blue-900">Akil Espadas</div>
+            <div class="text-gray-600">Ciudad Real, España</div>
+            <div class="text-green-700 font-bold mt-0.5">● Buscando 1ª oportunidad IT</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="bg-white p-2 border border-gray-300 rounded cursor-pointer hover:bg-blue-50" onclick="openWindow('proyectos')">
+            <div class="font-bold text-lg text-blue-800">8</div>
+            <div class="text-[11px] text-gray-600">Proyectos IT</div>
+          </div>
+          <div class="bg-white p-2 border border-gray-300 rounded cursor-pointer hover:bg-blue-50" onclick="openWindow('antivirus')">
+            <div class="font-bold text-lg text-green-700">🛡️</div>
+            <div class="text-[11px] text-gray-600">Akil Defender</div>
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-1">
+          <button onclick="openWindow('proyectos')" class="w-full py-1.5 px-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
+            <span>📁 Ver Portfolio con Fotos</span><span>→</span>
+          </button>
+          <button onclick="openWindow('antivirus')" class="w-full py-1.5 px-2 bg-green-700 hover:bg-green-600 text-white font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
+            <span>🛡️ Abrir Akil Defender</span><span>→</span>
+          </button>
+          <button onclick="openWindow('terminal')" class="w-full py-1.5 px-2 bg-gray-800 hover:bg-gray-700 text-green-400 font-terminal font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
+            <span>💻 Ejecutar Terminal Sec</span><span>→</span>
+          </button>
+          <button onclick="openWindow('descarga-cv')" class="w-full py-1.5 px-2 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
+            <span>📥 Descargar CV en PDF</span><span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASISTENTE INTERACTIVO XP -->
+    <div id="xp-assistant" class="fixed bottom-12 right-5 z-40 flex flex-col items-end max-w-[280px]">
+      <div id="assistant-bubble" class="bg-[#ffffe1] border-2 border-black rounded-lg p-3 shadow-lg text-xs text-gray-900 mb-2 relative">
+        <button onclick="document.getElementById('xp-assistant').style.display='none'" class="absolute top-1 right-2 text-gray-500 hover:text-black font-bold cursor-pointer">✕</button>
+        <p id="assistant-text" class="pr-3 leading-relaxed">
+          👋 <strong>¡Hola! Soy el asistente de Akil.</strong> Pulsa en el escudo 🛡️ de la barra inferior para abrir <em>Akil Defender</em> o revisa sus proyectos.
+        </p>
+        <div class="mt-2 pt-1.5 border-t border-amber-300 flex justify-between items-center">
+          <button onclick="nextAssistantTip()" class="text-[11px] bg-amber-200 hover:bg-amber-300 border border-amber-500 px-2 py-0.5 rounded font-bold cursor-pointer">
+            Siguiente tip 💡
+          </button>
+          <button onclick="openWindow('akil')" class="text-[11px] bg-blue-100 hover:bg-blue-200 border border-blue-400 px-2 py-0.5 rounded font-bold text-blue-900 cursor-pointer">
+            Jugar 🎮
+          </button>
+        </div>
+      </div>
+      <div onclick="nextAssistantTip()" class="cursor-pointer bg-blue-600/90 border-2 border-white rounded-full p-2 shadow-lg hover:scale-110 transition" title="Haz clic para otro consejo">
+        <img src="https://win98icons.alexmeub.com/icons/png/help_book_cool-4.png" class="w-10 h-10">
+      </div>
     </div>
   </div>
 
   <!-- 3. CUADRO DE DIÁLOGO ERROR PAPELERA (Easter Egg) -->
-  <div id="error-dialog" class="xp-window hidden w-[400px] shadow-2xl" style="top: 30%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; position: absolute;">
+  <div id="error-dialog" class="xp-window hidden w-[400px] shadow-2xl" style="top: 30%; left: 50%; transform: translate(-50%, -50%); z-index: 99995; position: absolute;">
     <div class="xp-titlebar">
-      <span>Error de Sistema</span>
+      <span>Error de Sistema - Acceso Denegado</span>
       <div class="xp-close-btn" onclick="document.getElementById('error-dialog').classList.add('hidden')">X</div>
     </div>
     <div class="window-content bg-[#ece9d8] flex gap-4 items-center p-6 m-0 border-none border-b border-gray-400">
       <div class="text-5xl">⚠️</div>
-      <div class="text-lg font-bold text-gray-800">¡Acción no permitida! No borres mi portfolio.</div>
+      <div class="text-base font-bold text-gray-800">¡Acción bloqueada por Akil Defender! No puedes borrar este portfolio.</div>
     </div>
     <div class="bg-[#ece9d8] p-4 flex justify-center m-0">
-      <button onclick="document.getElementById('error-dialog').classList.add('hidden')" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 font-bold active:translate-y-[1px]">Aceptar</button>
+      <button onclick="document.getElementById('error-dialog').classList.add('hidden')" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 font-bold active:translate-y-[1px] cursor-pointer">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- NUEVA VENTANA: ANTIVIRUS AKIL DEFENDER -->
+  <div id="win-antivirus" class="xp-window hidden w-[85vw] max-w-[850px] h-[580px]" style="top: 8vh; left: 12vw;">
+    <div class="xp-titlebar">
+      <span>🛡️ Akil Defender - Centro de Seguridad y Ciberseguridad</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('antivirus')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('antivirus')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('antivirus')" title="Cerrar">X</div>
+      </div>
+    </div>
+    <div class="window-content bg-[#f4f7fc] p-6 space-y-6">
+      <!-- Cabecera de estado verde estilo Antivirus -->
+      <div class="bg-gradient-to-r from-green-700 to-emerald-600 text-white p-5 rounded-lg shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-green-800">
+        <div class="flex items-center gap-4">
+          <div class="text-5xl bg-white/20 p-3 rounded-full">🛡️</div>
+          <div>
+            <h2 class="text-2xl font-bold tracking-wide">AKIL DEFENDER SECURITY SUITE</h2>
+            <p class="text-green-100 text-sm font-semibold">Estado de protección: <span class="bg-white text-green-800 px-2 py-0.5 rounded font-bold">ÓPTIMO Y ACTIVO</span></p>
+          </div>
+        </div>
+        <button id="defender-scan-btn" onclick="runDefenderScan()" class="px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold rounded shadow-md border-2 border-yellow-600 cursor-pointer shrink-0 active:translate-y-[1px]">
+          🔍 Analizar Ahora
+        </button>
+      </div>
+
+      <!-- Barra de progreso del escaneo interactivo -->
+      <div id="defender-scan-box" class="hidden bg-white border-2 border-blue-400 rounded-lg p-4 shadow-inner">
+        <div class="flex justify-between text-sm font-bold text-blue-900 mb-1.5">
+          <span id="defender-scan-status">Iniciando motor heurístico de ciberseguridad...</span>
+          <span id="defender-scan-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-200 h-4 rounded-full overflow-hidden border border-gray-400">
+          <div id="defender-scan-bar" class="bg-gradient-to-r from-blue-600 to-green-500 h-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <p id="defender-scan-result" class="hidden mt-3 text-sm font-bold text-green-700 bg-green-50 p-2.5 rounded border border-green-300"></p>
+      </div>
+
+      <!-- 4 Módulos de Ciberseguridad -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white p-4 border-l-4 border-green-600 rounded shadow-sm border border-gray-200">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-bold text-lg text-gray-900">🧱 Firewall y Seguridad de Red</h3>
+            <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded">ACTIVO</span>
+          </div>
+          <p class="text-sm text-gray-700">Segmentación de redes mediante <strong>VLANs</strong>, listas de control de acceso (<strong>ACLs</strong>) en <strong>Cisco Packet Tracer</strong>, auditoría de puertos con <strong>Nmap</strong> e inspección profunda de paquetes con <strong>Wireshark</strong>.</p>
+        </div>
+
+        <div class="bg-white p-4 border-l-4 border-blue-600 rounded shadow-sm border border-gray-200">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-bold text-lg text-gray-900">🔬 Análisis de Vulnerabilidades</h3>
+            <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">VERIFICADO</span>
+          </div>
+          <p class="text-sm text-gray-700">Experiencia práctica en laboratorios de explotación controlada, análisis técnico de fallos críticos (como <strong>CVE-41892</strong>), aplicación de parches y bastión de sistemas.</p>
+        </div>
+
+        <div class="bg-white p-4 border-l-4 border-purple-600 rounded shadow-sm border border-gray-200">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-bold text-lg text-gray-900">📦 Entornos Aislados (Sandboxing)</h3>
+            <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded">OPERATIVO</span>
+          </div>
+          <p class="text-sm text-gray-700">Despliegue y administración de máquinas virtuales con <strong>VirtualBox y VMware</strong> sobre sistemas <strong>Linux / Kali Linux</strong> y <strong>Windows Server</strong> para pruebas seguras.</p>
+        </div>
+
+        <div class="bg-white p-4 border-l-4 border-amber-500 rounded shadow-sm border border-gray-200">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-bold text-lg text-gray-900">⚙️ Automatización y Defensa Activa</h3>
+            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">LISTO</span>
+          </div>
+          <p class="text-sm text-gray-700">Desarrollo de scripts de automatización y análisis en <strong>Bash</strong> y <strong>Python</strong>, validación segura de tokens de sesión y alta resiliencia ante incidentes críticos.</p>
+        </div>
+      </div>
+
+      <!-- Pie informativo -->
+      <div class="bg-blue-50 border border-blue-200 rounded p-3.5 text-sm text-blue-950 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <span><strong>Base de datos de conocimiento:</strong> Actualizada (4º Ing. Informática UCLM + Objetivo Máster en Ciberseguridad).</span>
+        <button onclick="openWindow('habilidades')" class="px-4 py-1.5 bg-blue-700 hover:bg-blue-600 text-white font-bold rounded text-xs cursor-pointer shrink-0">
+          Ver todas las herramientas →
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Ventana de Descarga del CV -->
-  <div id="win-descarga-cv" class="xp-window hidden w-[450px] shadow-2xl" style="top: 35%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; position: absolute;">
+  <div id="win-descarga-cv" class="xp-window hidden w-[450px] shadow-2xl" style="top: 30%; left: 35%;">
     <div class="xp-titlebar">
-      <span>Descarga de Archivo</span>
-      <div class="xp-close-btn" onclick="closeWindow('descarga-cv')">X</div>
+      <span>📥 Descarga de Archivo - CV Oficial</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('descarga-cv')" title="Minimizar">_</div>
+        <div class="xp-close-btn" onclick="closeWindow('descarga-cv')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content bg-[#ece9d8] p-6 m-0 border-none border-b border-gray-400">
       <div class="flex gap-4 items-center mb-6">
         <img src="https://win98icons.alexmeub.com/icons/png/file_pdf-1.png" class="w-16 h-16 pointer-events-none">
         <div>
           <h4 class="font-bold text-lg text-gray-800">CV_Akil_Espadas_Jimenez.pdf</h4>
-          <p class="text-base text-gray-600 mt-1">Documento PDF (Versión Completa)</p>
+          <p class="text-sm text-gray-600 mt-1">Documento PDF • Versión Completa Actualizada</p>
         </div>
       </div>
-      <p class="text-lg text-gray-800 font-bold bg-white p-4 border-2 border-gray-300 text-center shadow-inner">
-        Pulsa abajo para descargar mi CV completo
+      <p class="text-base text-gray-800 font-bold bg-white p-4 border-2 border-gray-300 text-center shadow-inner">
+        Pulsa abajo para descargar mi CV completo ⬇️
       </p>
     </div>
     <div class="bg-[#ece9d8] p-4 flex justify-center gap-4 m-0">
-      <a href="CV_Akil_Espadas_Jimenez.pdf" download="CV_Akil_Espadas_Jimenez.pdf" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-base font-bold text-black no-underline active:translate-y-[1px] cursor-pointer text-center flex items-center gap-2">
-        Descargar Archivo
+      <a href="CV_Akil_Espadas_Jimenez.pdf" download="CV_Akil_Espadas_Jimenez.pdf" onclick="playSound('success')" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-base font-bold text-black no-underline active:translate-y-[1px] cursor-pointer text-center flex items-center gap-2">
+        📥 Descargar Archivo
       </a>
-      <button onclick="closeWindow('descarga-cv')" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-base font-bold active:translate-y-[1px]">
+      <button onclick="closeWindow('descarga-cv')" class="px-8 py-2 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-base font-bold active:translate-y-[1px] cursor-pointer">
         Cancelar
       </button>
     </div>
   </div>
 
-  <!-- Ventana: Sobre Mi (AHORA GIGANTE) -->
-  <div id="win-sobre-mi" class="xp-window hidden w-[80vw] h-[80vh] max-w-[1000px] max-h-[800px]" style="top: 5vh; left: 5vw;">
+  <!-- Ventana: Terminal de Ciberseguridad (Terminal_Sec.exe) -->
+  <div id="win-terminal" class="xp-window hidden w-[85vw] max-w-[850px] h-[520px]" style="top: 10vh; left: 15vw;">
     <div class="xp-titlebar">
-      <span>Sobre_Mi.txt - Bloc de notas</span>
-      <div class="xp-close-btn" onclick="closeWindow('sobre-mi')">X</div>
+      <span>💻 C:\WINDOWS\system32\Terminal_Sec.exe</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('terminal')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('terminal')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('terminal')" title="Cerrar">X</div>
+      </div>
+    </div>
+    <div class="bg-[#ece9d8] px-3 py-1.5 border-b border-gray-400 flex flex-wrap gap-2 items-center text-xs">
+      <span class="font-bold text-gray-700">Comandos rápidos:</span>
+      <button onclick="runTerminalCmd('scan')" class="px-2.5 py-1 bg-gray-800 text-green-400 font-terminal rounded hover:bg-gray-700 cursor-pointer">nmap --scan-akil</button>
+      <button onclick="runTerminalCmd('whoami')" class="px-2.5 py-1 bg-gray-800 text-green-400 font-terminal rounded hover:bg-gray-700 cursor-pointer">whoami</button>
+      <button onclick="runTerminalCmd('skills')" class="px-2.5 py-1 bg-gray-800 text-green-400 font-terminal rounded hover:bg-gray-700 cursor-pointer">cat skills.txt</button>
+      <button onclick="runTerminalCmd('proyectos')" class="px-2.5 py-1 bg-gray-800 text-green-400 font-terminal rounded hover:bg-gray-700 cursor-pointer">ls /proyectos</button>
+      <button onclick="runTerminalCmd('clear')" class="px-2.5 py-1 bg-gray-300 text-black font-bold rounded hover:bg-gray-400 cursor-pointer">clear</button>
+    </div>
+    <div id="terminal-body" onclick="document.getElementById('terminal-input').focus()" class="bg-[#0c0c0c] text-[#00ff41] font-terminal p-4 flex-1 overflow-y-auto text-sm leading-relaxed select-text cursor-text">
+      <div class="text-gray-400 mb-2">Akil Security OS [Versión 4.0.2026] — Entorno de Auditoría y Portfolio</div>
+      <div class="text-yellow-300 mb-4">Escribe <span class="text-white font-bold">'help'</span> para ver los comandos disponibles o pulsa los botones superiores.</div>
+      <div id="terminal-output" class="space-y-2"></div>
+      <div class="flex items-center gap-2 mt-2">
+        <span class="text-cyan-400 font-bold">akil@sec-lab:~$</span>
+        <input id="terminal-input" type="text" autocomplete="off" class="bg-transparent border-none outline-none text-[#00ff41] flex-1 font-terminal" placeholder="Escribe un comando...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Ventana: Sobre Mi -->
+  <div id="win-sobre-mi" class="xp-window hidden w-[80vw] h-[80vh] max-w-[1000px] max-h-[800px]" style="top: 5vh; left: 8vw;">
+    <div class="xp-titlebar">
+      <span>📝 Sobre_Mi.txt - Bloc de notas</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('sobre-mi')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('sobre-mi')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('sobre-mi')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content space-y-6">
       <h1 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Información Personal</h1>
@@ -294,11 +613,15 @@
     </div>
   </div>
 
-  <!-- Ventana: Experiencia (AHORA GIGANTE) -->
-  <div id="win-experiencia" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 8vh; left: 8vw;">
+  <!-- Ventana: Experiencia -->
+  <div id="win-experiencia" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 8vh; left: 10vw;">
     <div class="xp-titlebar">
-      <span>Experiencia.txt - Bloc de notas</span>
-      <div class="xp-close-btn" onclick="closeWindow('experiencia')">X</div>
+      <span>💼 Experiencia.txt - Bloc de notas</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('experiencia')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('experiencia')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('experiencia')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content space-y-8">
       <h1 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Experiencia Profesional y General</h1>
@@ -328,11 +651,15 @@
     </div>
   </div>
 
-  <!-- Ventana: Educacion (AHORA GIGANTE) -->
-  <div id="win-educacion" class="xp-window hidden w-[70vw] h-[70vh] max-w-[850px] max-h-[700px]" style="top: 10vh; left: 12vw;">
+  <!-- Ventana: Educacion -->
+  <div id="win-educacion" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 10vh; left: 12vw;">
     <div class="xp-titlebar">
-      <span>Educacion.txt - Bloc de notas</span>
-      <div class="xp-close-btn" onclick="closeWindow('educacion')">X</div>
+      <span>🎓 Educacion.txt - Bloc de notas</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('educacion')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('educacion')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('educacion')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content space-y-6">
       <h1 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Formación Académica</h1>
@@ -350,54 +677,149 @@
       </div>
 
       <div class="p-6 border border-gray-300 rounded">
-  <h3 class="font-bold text-2xl text-blue-800">Cursos Complementarios</h3>
-  <ul class="list-disc pl-6 text-lg text-gray-800 mt-2 space-y-2">
-    <li>
-      <strong>"Aprendizaje en la búsqueda y el uso de la información (Nivel inicial)"</strong> impartido por la UCLM. Curso enfocado en la gestión eficiente de recursos bibliográficos, catálogos académicos, bases de datos documentales y el manejo riguroso de fuentes de información.
-    </li>
-    <li>
-      <strong>"Emprendimiento"</strong> impartido por la UCLM. Formación orientada al dominio de herramientas, metodologías y tecnologías clave para impulsar iniciativas empresariales y desarrollar la capacidad emprendedora.
-    </li>
-    <li>
-      <strong>"Sostenibilidad medioambiental"</strong> impartido por la UCLM. Programa centrado en la sensibilización ambiental, la gestión responsable de recursos, el cambio climático y la aplicación de los Objetivos de Desarrollo Sostenible (ODS) de la Agenda 2030.
-    </li>
-    <li>
-      <strong>"Igualdad, Diversidad e Inclusión"</strong> impartido por la UCLM. Curso dedicado al marco jurídico de no discriminación, la prevención del acoso, la accesibilidad y la integración de la perspectiva de género y diversidad en entornos profesionales.
-    </li>
-  </ul>
-</div>
-
+        <h3 class="font-bold text-2xl text-blue-800">Cursos Complementarios</h3>
+        <ul class="list-disc pl-6 text-lg text-gray-800 mt-2 space-y-3">
+          <li>
+            <strong>"Aprendizaje en la búsqueda y el uso de la información (Nivel inicial)"</strong> impartido por la UCLM. Curso enfocado en la gestión eficiente de recursos bibliográficos, catálogos académicos, bases de datos documentales y el manejo riguroso de fuentes de información.
+          </li>
+          <li>
+            <strong>"Emprendimiento"</strong> impartido por la UCLM. Formación orientada al dominio de herramientas, metodologías y tecnologías clave para impulsar iniciativas empresariales y desarrollar la capacidad emprendedora.
+          </li>
+          <li>
+            <strong>"Sostenibilidad medioambiental"</strong> impartido por la UCLM. Programa centrado en la sensibilización ambiental, la gestión responsable de recursos, el cambio climático y la aplicación de los Objetivos de Desarrollo Sostenible (ODS) de la Agenda 2030.
+          </li>
+          <li>
+            <strong>"Igualdad, Diversidad e Inclusión"</strong> impartido por la UCLM. Curso dedicado al marco jurídico de no discriminación, la prevención del acoso, la accesibilidad y la integración de la perspectiva de género y diversidad en entornos profesionales.
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 
-  <!-- Ventana: Habilidades (AHORA GIGANTE) -->
-  <div id="win-habilidades" class="xp-window hidden w-[80vw] h-[85vh] max-w-[950px] max-h-[800px]" style="top: 4vh; left: 10vw;">
+  <!-- Ventana: Habilidades (Con Ciberseguridad, Redes, Sistemas Operativos y Virtualización) -->
+  <div id="win-habilidades" class="xp-window hidden w-[84vw] h-[85vh] max-w-[1050px] max-h-[850px]" style="top: 4vh; left: 8vw;">
     <div class="xp-titlebar">
-      <span>Habilidades.txt</span>
-      <div class="xp-close-btn" onclick="closeWindow('habilidades')">X</div>
+      <span>⚡ Habilidades.txt - Stack Técnico, Ciberseguridad y Soft Skills</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('habilidades')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('habilidades')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('habilidades')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content space-y-8">
-      <h1 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Competencias Digitales (Hard Skills)</h1>
+      <h1 class="text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Competencias Digitales y Ciberseguridad (Hard Skills)</h1>
       
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="bg-gray-50 p-6 border border-gray-300 rounded">
-          <h3 class="font-bold text-xl mb-4 text-gray-800">Lenguajes de Programación</h3>
-          <ul class="space-y-4 text-lg">
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>Java</strong></span><span class="font-bold text-green-700 bg-green-100 px-3 py-1 rounded">Avanzado</span></li>
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>C</strong></span><span class="font-bold text-yellow-700 bg-yellow-100 px-3 py-1 rounded">Medio</span></li>
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>Python</strong></span><span class="font-bold text-yellow-700 bg-yellow-100 px-3 py-1 rounded">Medio</span></li>
-            <li class="flex justify-between items-center"><span><strong>C++ / HTML</strong></span><span class="text-gray-600 font-semibold">Básico/Medio</span></li>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Bloque 1: Ciberseguridad y Redes -->
+        <div class="bg-slate-900 text-white p-6 border-2 border-blue-700 rounded shadow-md">
+          <h3 class="font-bold text-xl mb-4 text-cyan-400 flex items-center gap-2">
+            <span>🛡️ Ciberseguridad y Redes</span>
+          </h3>
+          <ul class="space-y-3 text-base">
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>Nmap</strong></span>
+              <span class="text-xs bg-cyan-900/80 text-cyan-200 border border-cyan-500 px-2.5 py-0.5 rounded font-semibold">Escaneo y Auditoría</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>Wireshark</strong></span>
+              <span class="text-xs bg-cyan-900/80 text-cyan-200 border border-cyan-500 px-2.5 py-0.5 rounded font-semibold">Análisis de Paquetes</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>Cisco Packet Tracer</strong></span>
+              <span class="text-xs bg-cyan-900/80 text-cyan-200 border border-cyan-500 px-2.5 py-0.5 rounded font-semibold">VLANs, Routing y ACLs</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span><strong>Análisis CVE & Pentesting</strong></span>
+              <span class="text-xs bg-emerald-900/80 text-emerald-200 border border-emerald-500 px-2.5 py-0.5 rounded font-semibold">Explotación y Mitigación</span>
+            </li>
           </ul>
         </div>
-        
-        <div class="bg-gray-50 p-6 border border-gray-300 rounded">
-          <h3 class="font-bold text-xl mb-4 text-gray-800">Herramientas y Software</h3>
-          <ul class="space-y-4 text-lg">
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>GitHub / Git</strong></span><span class="font-bold text-blue-700">Uso diario</span></li>
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>Visual Paradigm</strong></span><span class="font-bold text-green-700 bg-green-100 px-3 py-1 rounded">Avanzado</span></li>
-            <li class="flex justify-between items-center border-b pb-2"><span><strong>MS Project & Office</strong></span><span class="font-bold text-blue-700">Fluido</span></li>
-            <li class="flex justify-between items-center"><span><strong>WordPress</strong></span><span class="font-bold text-blue-700">Fluido</span></li>
+
+        <!-- Bloque 2: Sistemas Operativos y Virtualización -->
+        <div class="bg-slate-900 text-white p-6 border-2 border-emerald-700 rounded shadow-md">
+          <h3 class="font-bold text-xl mb-4 text-emerald-400 flex items-center gap-2">
+            <span>🖥️ Sistemas Operativos y Virtualización</span>
+          </h3>
+          <ul class="space-y-3 text-base">
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>Linux / Kali Linux</strong></span>
+              <span class="text-xs bg-emerald-900/80 text-emerald-200 border border-emerald-500 px-2.5 py-0.5 rounded font-semibold">Auditoría y Admin</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>Windows Server</strong></span>
+              <span class="text-xs bg-blue-900/80 text-blue-200 border border-blue-500 px-2.5 py-0.5 rounded font-semibold">Servicios y Red</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-700 pb-2">
+              <span><strong>VirtualBox / VMware</strong></span>
+              <span class="text-xs bg-purple-900/80 text-purple-200 border border-purple-500 px-2.5 py-0.5 rounded font-semibold">Máquinas Virtuales</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span><strong>Bash Scripting</strong></span>
+              <span class="text-xs bg-amber-900/80 text-amber-200 border border-amber-500 px-2.5 py-0.5 rounded font-semibold">Terminal y Automatización</span>
+            </li>
           </ul>
+        </div>
+
+        <!-- Bloque 3: Lenguajes de Programación -->
+        <div class="bg-gray-50 p-6 border border-gray-300 rounded shadow-sm">
+          <h3 class="font-bold text-xl mb-4 text-gray-800">💻 Lenguajes de Programación</h3>
+          <div class="space-y-4 text-base">
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>Java</strong></span><span class="font-bold text-green-700">Avanzado</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-green-600 h-full skill-fill" style="width: 90%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>C</strong></span><span class="font-bold text-yellow-700">Medio</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-yellow-500 h-full skill-fill" style="width: 70%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>Python</strong></span><span class="font-bold text-yellow-700">Medio</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-yellow-500 h-full skill-fill" style="width: 72%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>C++ / HTML</strong></span><span class="text-gray-600 font-semibold">Básico / Medio</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-blue-500 h-full skill-fill" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bloque 4: Herramientas y Software -->
+        <div class="bg-gray-50 p-6 border border-gray-300 rounded shadow-sm">
+          <h3 class="font-bold text-xl mb-4 text-gray-800">🛠️ Herramientas y Software</h3>
+          <div class="space-y-4 text-base">
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>GitHub / Git</strong></span><span class="font-bold text-blue-700">Uso diario</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-blue-600 h-full skill-fill" style="width: 92%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>Visual Paradigm</strong></span><span class="font-bold text-green-700">Avanzado</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-green-600 h-full skill-fill" style="width: 88%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>MS Project & Office</strong></span><span class="font-bold text-blue-700">Fluido</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-blue-600 h-full skill-fill" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span><strong>WordPress</strong></span><span class="font-bold text-blue-700">Fluido</span></div>
+              <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden border border-gray-300">
+                <div class="bg-blue-600 h-full skill-fill" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -419,20 +841,23 @@
     </div>
   </div>
 
-  <!-- Ventana: Proyectos (AHORA GIGANTE CON IMÁGENES Y DETALLES) -->
+  <!-- Ventana: Proyectos -->
   <div id="win-proyectos" class="xp-window hidden w-[90vw] h-[85vh] max-w-[1200px] max-h-[900px]" style="top: 5vh; left: 5vw;">
     <div class="xp-titlebar">
       <span>📁 C:\Akil\MIS_PROYECTOS (Portfolio Completo)</span>
-      <div class="xp-close-btn" onclick="closeWindow('proyectos')">X</div>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('proyectos')" title="Minimizar">_</div>
+        <div class="xp-win-btn" onclick="toggleMaximize('proyectos')" title="Maximizar">□</div>
+        <div class="xp-close-btn" onclick="closeWindow('proyectos')" title="Cerrar">X</div>
+      </div>
     </div>
     <div class="window-content bg-gray-100 p-6 space-y-8">
       
       <h1 class="text-3xl font-bold text-center text-blue-900 mb-8">Mis Proyectos Tecnológicos</h1>
 
       <!-- Proyecto 1: Ciberseguridad -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
-          <!-- Placeholder de imagen: Reemplázalo con tu imagen real -->
           <img src="cve.png" alt="Ciberseguridad" class="w-full h-auto object-cover border border-gray-400">
         </div>
         <div class="w-full lg:w-2/3 p-6 flex flex-col justify-between">
@@ -449,7 +874,7 @@
       </div>
 
       <!-- Proyecto 2: Redes -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="dgr.png" alt="Redes Packet Tracer" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -466,7 +891,7 @@
       </div>
 
       <!-- Proyecto 3: E-commerce -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="pozuelo.png" alt="Ecommerce" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -483,7 +908,7 @@
       </div>
 
       <!-- Proyecto 4: Sistemas Distribuidos -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="bicis.png" alt="Sistemas Distribuidos" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -503,7 +928,7 @@
       </div>
 
       <!-- Proyecto 5: NLP -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="nlp.png" alt="Machine Learning" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -523,7 +948,7 @@
       </div>
 
       <!-- Proyecto 6: IPOKemon -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="ipokemon.png" alt="IPOKemon" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -543,7 +968,7 @@
       </div>
 
       <!-- Proyecto 7: Multimedia -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="multimedia.png" alt="Multimedia" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -563,7 +988,7 @@
       </div>
 
       <!-- Proyecto 8: PeTracker -->
-      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-lg transition duration-200">
+      <div class="flex flex-col lg:flex-row bg-white border-2 border-gray-300 shadow-md hover:shadow-xl hover:border-blue-400 transition duration-200">
         <div class="w-full lg:w-1/3 border-b lg:border-b-0 lg:border-r border-gray-300 bg-gray-200 flex items-center justify-center p-4">
           <img src="petracker.png" alt="PeTracker" class="w-full h-auto object-cover border border-gray-400">
         </div>
@@ -585,41 +1010,74 @@
     </div>
   </div>
 
-  <!-- Ventana: Contacto -->
-  <div id="win-contacto" class="xp-window hidden w-[450px] shadow-2xl" style="top: 25vh; left: 35vw;">
+  <!-- Ventana: Contacto (Con GitHub añadido) -->
+  <div id="win-contacto" class="xp-window hidden w-[500px] max-w-[95vw] shadow-2xl" style="top: 18vh; left: 30vw;">
     <div class="xp-titlebar">
-      <span>Contacto.txt</span>
-      <div class="xp-close-btn" onclick="closeWindow('contacto')">X</div>
+      <span>📧 Contacto.txt</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('contacto')" title="Minimizar">_</div>
+        <div class="xp-close-btn" onclick="closeWindow('contacto')" title="Cerrar">X</div>
+      </div>
     </div>
-    <div class="window-content space-y-6">
+    <div class="window-content space-y-4">
       <h2 class="text-2xl text-blue-900 font-bold mb-4 border-b-2 border-blue-200 pb-2">Información de Contacto Directo</h2>
-      <p class="text-lg"><strong>Teléfono Móvil:</strong> <br><span class="text-gray-700 text-xl font-bold">665 198 920</span></p>
-      <p class="text-lg"><strong>Correo Electrónico:</strong> <br><a href="mailto:akil.espadas@gmail.com" class="text-blue-600 underline hover:text-blue-800 text-xl font-bold">akil.espadas@gmail.com</a></p>
-      <p class="text-lg"><strong>LinkedIn:</strong> <br><a href="https://www.linkedin.com/in/akil-espadas" target="_blank" class="text-blue-600 underline hover:text-blue-800 font-bold">Visitar Perfil</a></p>
+      <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center">
+        <div>
+          <p class="text-sm text-gray-600 font-bold">📱 Teléfono Móvil:</p>
+          <span class="text-gray-900 text-xl font-bold">665 198 920</span>
+        </div>
+        <button onclick="copyToClipboard('665198920', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer">📋 Copiar</button>
+      </div>
+      <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center">
+        <div>
+          <p class="text-sm text-gray-600 font-bold">✉️ Correo Electrónico:</p>
+          <a href="mailto:akil.espadas@gmail.com" class="text-blue-600 underline hover:text-blue-800 text-lg font-bold">akil.espadas@gmail.com</a>
+        </div>
+        <button onclick="copyToClipboard('akil.espadas@gmail.com', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer">📋 Copiar</button>
+      </div>
+      <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center">
+        <div>
+          <p class="text-sm text-gray-600 font-bold">🐙 GitHub (Repositorios):</p>
+          <a href="https://github.com/AkilEspa" target="_blank" class="text-gray-900 underline hover:text-blue-800 font-bold text-lg">github.com/AkilEspa 🔗</a>
+        </div>
+        <button onclick="copyToClipboard('https://github.com/AkilEspa', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer">📋 Copiar</button>
+      </div>
+      <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center">
+        <div>
+          <p class="text-sm text-gray-600 font-bold">🔗 LinkedIn:</p>
+          <a href="https://www.linkedin.com/in/akil-espadas" target="_blank" class="text-blue-600 underline hover:text-blue-800 font-bold text-lg">linkedin.com/in/akil-espadas 🔗</a>
+        </div>
+        <button onclick="copyToClipboard('https://www.linkedin.com/in/akil-espadas', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer">📋 Copiar</button>
+      </div>
     </div>
   </div>
 
   <!-- Ventana: Juego (Akil.exe) -->
-  <div id="win-akil" class="xp-window hidden w-[80vw] max-w-[800px] h-[500px]" style="top: 15vh; left: 10vw;">
+  <div id="win-akil" class="xp-window hidden w-[80vw] max-w-[800px] h-[520px]" style="top: 12vh; left: 12vw;">
     <div class="xp-titlebar">
-      <span>Akil.exe</span>
-      <div class="xp-close-btn" onclick="closeWindow('akil')">X</div>
+      <span>🎮 Akil.exe - Carrera hacia la Ciberseguridad</span>
+      <div class="flex gap-1">
+        <div class="xp-win-btn" onclick="minimizeWindow('akil')" title="Minimizar">_</div>
+        <div class="xp-close-btn" onclick="closeWindow('akil')" title="Cerrar">X</div>
+      </div>
     </div>
     
-    <div class="bg-[#ece9d8] text-sm py-2 px-4 border-b border-white flex gap-4 text-gray-800 font-bold">
-      <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="initGame()">🔄 Reintentar</span>
-      <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="alert('Usa ESPACIO, Flecha ARRIBA o haz clic en el juego para saltar.')">❓ Ayuda</span>
+    <div class="bg-[#ece9d8] text-sm py-2 px-4 border-b border-white flex justify-between items-center text-gray-800 font-bold">
+      <div class="flex gap-4">
+        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="initGame()">🔄 Reintentar</span>
+        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="alert('Salta los obstáculos con ESPACIO, Flecha ARRIBA o clic. ¡Atrapa los escudos azules flotantes para ganar +25 puntos extra!')">❓ Ayuda</span>
+      </div>
+      <span class="text-xs text-blue-900">🛡️ Atrapa escudos = +25 pts</span>
     </div>
     
     <div class="bg-black p-2 flex-1 flex flex-col rounded-b-lg">
       <div class="relative w-full bg-[#87CEEB] overflow-hidden border-4 border-gray-600 rounded flex-1">
         <canvas id="gameCanvas" width="800" height="350" class="w-full h-full cursor-pointer block"></canvas>
         
-        <!-- Pantalla de inicio/GameOver -->
         <div id="game-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/60 text-white">
           <h2 id="game-title" class="text-5xl font-bold mb-4 text-yellow-300 drop-shadow-md tracking-wider">AKIL RUNNER</h2>
-          <p id="game-subtitle" class="mb-8 text-xl">Supera los obstáculos de tu carrera profesional</p>
-          <button onclick="initGame()" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded font-bold border-2 border-white shadow-lg text-xl transition transform hover:scale-105">
+          <p id="game-subtitle" class="mb-8 text-xl text-center px-4">Supera los hitos de tu carrera y atrapa escudos de seguridad</p>
+          <button onclick="initGame()" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded font-bold border-2 border-white shadow-lg text-xl transition transform hover:scale-105 cursor-pointer">
             ▶️ ¡Jugar! (Espacio)
           </button>
         </div>
@@ -631,19 +1089,153 @@
     </div>
   </div>
 
-  <div class="xp-taskbar">
-    <!-- El botón ahora abre la pantalla principal de nuevo -->
-    <div class="xp-start-btn" onclick="document.getElementById('welcome-screen').style.display='flex'">
-      <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" class="w-6 h-6 mr-2 filter drop-shadow">
-      <span>Inicio</span>
+  <!-- MENÚ INICIO CLÁSICO WINDOWS XP -->
+  <div id="start-menu" class="hidden fixed bottom-[36px] left-0 w-[360px] bg-white border-2 border-[#0058e6] rounded-tr-lg shadow-2xl overflow-hidden" style="z-index: 99995;">
+    <div class="bg-gradient-to-r from-[#0058e6] via-[#288eff] to-[#3a93ff] p-3 flex items-center gap-3 text-white font-bold shadow">
+      <img src="fotoCV.jpeg" class="w-12 h-12 rounded border-2 border-white object-cover">
+      <div>
+        <div class="text-base drop-shadow">Akil Espadas Jiménez</div>
+        <div class="text-xs font-normal text-blue-100">Ingeniero Informático • Ciberseguridad</div>
+      </div>
     </div>
-    <div class="bg-gradient-to-b from-[#139ee9] to-[#0f80d8] border-l border-[#1042af] px-6 flex items-center text-white text-sm shadow-inner font-bold">
+    <div class="flex border-t border-orange-400">
+      <div class="w-1/2 bg-white p-2 space-y-1 text-xs">
+        <div onclick="openWindow('proyectos'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <img src="https://win98icons.alexmeub.com/icons/png/directory_closed-4.png" class="w-6 h-6">
+          <span>Mis Proyectos</span>
+        </div>
+        <div onclick="openWindow('antivirus'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold text-green-700">
+          <span class="text-lg">🛡️</span>
+          <span>Akil Defender</span>
+        </div>
+        <div onclick="openWindow('terminal'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <img src="https://win98icons.alexmeub.com/icons/png/console_prompt-0.png" class="w-6 h-6">
+          <span>Terminal Sec</span>
+        </div>
+        <div onclick="openWindow('akil'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <img src="https://win98icons.alexmeub.com/icons/png/application_executable_0-0.png" class="w-6 h-6">
+          <span>Akil.exe (Juego)</span>
+        </div>
+        <div onclick="openWindow('descarga-cv'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold text-amber-700">
+          <img src="https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png" class="w-6 h-6">
+          <span>Descargar CV</span>
+        </div>
+      </div>
+      <div class="w-1/2 bg-[#d3e5fa] border-l border-[#95bdee] p-2 space-y-1 text-xs text-[#00136b]">
+        <div onclick="openWindow('sobre-mi'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <span>📝 Sobre Mí</span>
+        </div>
+        <div onclick="openWindow('experiencia'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <span>💼 Experiencia</span>
+        </div>
+        <div onclick="openWindow('educacion'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <span>🎓 Educación</span>
+        </div>
+        <div onclick="openWindow('habilidades'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <span>⚡ Habilidades</span>
+        </div>
+        <div onclick="openWindow('contacto'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
+          <span>📧 Contacto</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-gradient-to-r from-[#3a93ff] to-[#0058e6] p-2 flex justify-end gap-3 text-white text-xs font-bold">
+      <button onclick="document.getElementById('welcome-screen').style.display='flex'; toggleStartMenu(); playSound('chord')" class="flex items-center gap-1 hover:bg-blue-700 px-2 py-1 rounded cursor-pointer">
+        <span>🔑 Pantalla Bienvenida</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BARRA DE TAREAS INFERIOR -->
+  <div class="xp-taskbar">
+    <div class="flex items-center h-full flex-1 overflow-hidden">
+      <div class="xp-start-btn" onclick="toggleStartMenu()">
+        <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" class="w-6 h-6 mr-2 filter drop-shadow">
+        <span>Inicio</span>
+      </div>
+      <!-- Pestañas dinámicas de ventanas abiertas o minimizadas -->
+      <div id="taskbar-windows" class="flex items-center gap-1.5 px-3 overflow-x-auto h-full"></div>
+    </div>
+
+    <!-- Bandeja del sistema (System Tray) -->
+    <div class="bg-gradient-to-b from-[#139ee9] to-[#0f80d8] border-l border-[#1042af] px-4 flex items-center gap-3 text-white text-sm shadow-inner font-bold h-full shrink-0">
+      <span onclick="openWindow('antivirus')" class="cursor-pointer text-base hover:scale-110 transition" title="Abrir Akil Defender (Centro de Seguridad)">🛡️</span>
+      <span id="sound-toggle" onclick="toggleSound()" class="cursor-pointer text-base hover:scale-110 transition" title="Activar/Silenciar efectos de sonido">🔊</span>
       <span id="system-clock">12:00</span>
     </div>
   </div>
 
   <script>
-    // System Clock
+    // --- SISTEMA DE SONIDO RETRO ---
+    let soundEnabled = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'chord') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === 'bonus') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1174.66, now + 0.07);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-toggle').innerText = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    function enterDesktop() {
+      document.getElementById('welcome-screen').style.display = 'none';
+      playSound('chord');
+    }
+
+    // --- RELOJ DEL SISTEMA ---
     function updateClock() {
       const now = new Date();
       document.getElementById('system-clock').innerText = 
@@ -653,31 +1245,147 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // Window Management (Z-Index and Open/Close)
+    // --- MENÚ INICIO ---
+    function toggleStartMenu() {
+      const menu = document.getElementById('start-menu');
+      menu.classList.toggle('hidden');
+      playSound('click');
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('start-menu');
+      const startBtn = document.querySelector('.xp-start-btn');
+      if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !startBtn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    // --- GESTIÓN DE VENTANAS Y BARRA DE TAREAS (Con Minimizado Persistente) ---
     let highestZ = 100;
+    const openWindows = new Set(); // Registra las ventanas abiertas (visibles o minimizadas)
+
+    const windowTitles = {
+      'sobre-mi': '📝 Sobre_Mi.txt',
+      'experiencia': '💼 Experiencia.txt',
+      'educacion': '🎓 Educacion.txt',
+      'habilidades': '⚡ Habilidades.txt',
+      'proyectos': '📁 MIS_PROYECTOS',
+      'contacto': '📧 Contacto.txt',
+      'descarga-cv': '📥 Descargar CV',
+      'akil': '🎮 Akil.exe',
+      'terminal': '💻 Terminal_Sec.exe',
+      'antivirus': '🛡️ Akil Defender'
+    };
+
+    const assistantReactions = {
+      'proyectos': '📁 ¡Aquí tienes sus 8 proyectos! Destacan el análisis de CVE-41892, el diseño de redes y el e-commerce real del BM Pozuelo.',
+      'terminal': '💻 ¡Has abierto la terminal! Prueba a escribir "scan" o pulsa los botones verdes para auditar las habilidades de Akil.',
+      'habilidades': '⚡ Ahora incluye su stack de Ciberseguridad (Nmap, Wireshark, Packet Tracer) y Sistemas (Kali Linux, Windows Server, VirtualBox/VMware, Bash).',
+      'akil': '🎮 ¡A jugar! Pulsa ESPACIO o haz clic para saltar obstáculos. ¡Intenta atrapar los escudos azules flotantes!',
+      'descarga-cv': '📥 ¡Buena elección! Aquí puedes descargar su currículum completo en PDF listo para guardar.',
+      'antivirus': '🛡️ ¡Bienvenido a Akil Defender! Pulsa "Analizar Ahora" para lanzar una auditoría de seguridad en tiempo real.'
+    };
     
     function openWindow(id) {
       const win = document.getElementById('win-' + id);
       if (win) {
+        openWindows.add(id);
         win.classList.remove('hidden');
         bringToFront(win);
-        // Si es el juego, dibujamos el fondo inicial si no está corriendo
+        playSound('click');
+
         if (id === 'akil' && !gameRunning) {
-          // Ajustar canvas ratio real si es necesario, pero las clases manejan w-full h-full
           drawStaticBackground();
+        }
+        if (id === 'terminal') {
+          setTimeout(() => document.getElementById('terminal-input').focus(), 100);
+        }
+        if (assistantReactions[id]) {
+          document.getElementById('assistant-text').innerText = assistantReactions[id];
         }
       }
     }
 
     function closeWindow(id) {
       const win = document.getElementById('win-' + id);
-      if (win) win.classList.add('hidden');
+      if (win) {
+        openWindows.delete(id);
+        win.classList.add('hidden');
+        win.classList.remove('maximized');
+      }
       if (id === 'akil') stopGame();
+      playSound('click');
+      updateTaskbar();
+    }
+
+    function minimizeWindow(id) {
+      const win = document.getElementById('win-' + id);
+      if (win) {
+        win.classList.add('hidden');
+      }
+      playSound('click');
+      updateTaskbar();
+    }
+
+    function toggleMaximize(id) {
+      const win = document.getElementById('win-' + id);
+      if (win) {
+        win.classList.toggle('maximized');
+        bringToFront(win);
+        playSound('click');
+      }
     }
 
     function bringToFront(win) {
       highestZ++;
       win.style.zIndex = highestZ;
+      updateTaskbar();
+    }
+
+    function updateTaskbar() {
+      const container = document.getElementById('taskbar-windows');
+      container.innerHTML = '';
+
+      // Determinar cuál es la ventana visible con mayor z-index
+      let topVisibleZ = -1;
+      openWindows.forEach(id => {
+        const w = document.getElementById('win-' + id);
+        if (w && !w.classList.contains('hidden')) {
+          const z = parseInt(w.style.zIndex || 0);
+          if (z > topVisibleZ) topVisibleZ = z;
+        }
+      });
+
+      openWindows.forEach(id => {
+        const win = document.getElementById('win-' + id);
+        if (!win) return;
+
+        const isMinimized = win.classList.contains('hidden');
+        const isActive = !isMinimized && parseInt(win.style.zIndex || 0) === topVisibleZ;
+
+        const tab = document.createElement('div');
+        tab.className = 'taskbar-tab ' + (isActive ? 'active-tab' : (isMinimized ? 'minimized-tab' : ''));
+        tab.innerText = windowTitles[id] || id;
+        tab.title = isMinimized ? 'Clic para restaurar' : 'Clic para enfocar o minimizar';
+
+        tab.onclick = () => {
+          if (win.classList.contains('hidden')) {
+            // Restaurar si estaba minimizada
+            win.classList.remove('hidden');
+            bringToFront(win);
+            playSound('click');
+          } else if (parseInt(win.style.zIndex || 0) === topVisibleZ) {
+            // Minimizar si ya estaba en primer plano (comportamiento clásico XP)
+            minimizeWindow(id);
+          } else {
+            // Traer al frente si estaba detrás de otra ventana
+            bringToFront(win);
+            playSound('click');
+          }
+        };
+
+        container.appendChild(tab);
+      });
     }
 
     // Hacer las ventanas arrastrables
@@ -685,22 +1393,24 @@
       win.addEventListener('mousedown', () => bringToFront(win));
       
       const titlebar = win.querySelector('.xp-titlebar');
+      if (!titlebar) return;
       let isDragging = false, startX, startY, initialX, initialY;
 
       titlebar.addEventListener('mousedown', (e) => {
-        if (e.target.classList.contains('xp-close-btn')) return;
+        if (e.target.classList.contains('xp-close-btn') || e.target.classList.contains('xp-win-btn')) return;
+        if (win.classList.contains('maximized')) return;
         isDragging = true;
         startX = e.clientX;
         startY = e.clientY;
         initialX = win.offsetLeft;
         initialY = win.offsetTop;
-        e.preventDefault(); // Evitar selección de texto
+        e.preventDefault();
       });
 
       document.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
         win.style.left = (initialX + e.clientX - startX) + 'px';
-        win.style.top = (initialY + e.clientY - startY) + 'px';
+        win.style.top = Math.max(0, initialY + e.clientY - startY) + 'px';
       });
 
       document.addEventListener('mouseup', () => {
@@ -708,14 +1418,100 @@
       });
     });
 
-    // --- LÓGICA DE ICONOS DRAG & DROP Y PAPELERA ---
+    // --- LÓGICA DEL ANTIVIRUS AKIL DEFENDER ---
+    let defenderScanning = false;
+    function runDefenderScan() {
+      if (defenderScanning) return;
+      defenderScanning = true;
+      playSound('click');
+
+      const box = document.getElementById('defender-scan-box');
+      const status = document.getElementById('defender-scan-status');
+      const percent = document.getElementById('defender-scan-percent');
+      const bar = document.getElementById('defender-scan-bar');
+      const result = document.getElementById('defender-scan-result');
+      const btn = document.getElementById('defender-scan-btn');
+
+      box.classList.remove('hidden');
+      result.classList.add('hidden');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const steps = [
+        { p: 25, text: 'Escaneando puertos abiertos y topología de red (Nmap / Packet Tracer)...' },
+        { p: 50, text: 'Inspeccionando tráfico y paquetes de red (Wireshark)...' },
+        { p: 75, text: 'Verificando entornos Kali Linux, Windows Server y VirtualBox/VMware...' },
+        { p: 100, text: 'Auditoría de vulnerabilidades (CVE-41892) y mitigación completada.' }
+      ];
+
+      let i = 0;
+      bar.style.width = '5%';
+      percent.innerText = '5%';
+
+      const interval = setInterval(() => {
+        if (i < steps.length) {
+          bar.style.width = steps[i].p + '%';
+          percent.innerText = steps[i].p + '%';
+          status.innerText = steps[i].text;
+          i++;
+        } else {
+          clearInterval(interval);
+          playSound('success');
+          result.innerText = '✅ Análisis finalizado: 0 amenazas encontradas. Perfil técnico de Akil Espadas 100% verificado y protegido.';
+          result.classList.remove('hidden');
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          defenderScanning = false;
+        }
+      }, 550);
+    }
+
+    // --- CUADRO DE SELECCIÓN EN ESCRITORIO Y DRAG & DROP DE ICONOS ---
+    const desktop = document.getElementById('desktop');
+    const selectionBox = document.getElementById('selection-box');
     const icons = document.querySelectorAll('.desktop-icon');
     const recycleBin = document.getElementById('icon-papelera');
+
+    let isSelecting = false, selStartX = 0, selStartY = 0;
+
+    desktop.addEventListener('mousedown', (e) => {
+      if (e.target !== desktop) return;
+      icons.forEach(ic => ic.classList.remove('selected'));
+      isSelecting = true;
+      selStartX = e.clientX;
+      selStartY = e.clientY;
+      selectionBox.style.left = selStartX + 'px';
+      selectionBox.style.top = selStartY + 'px';
+      selectionBox.style.width = '0px';
+      selectionBox.style.height = '0px';
+      selectionBox.style.display = 'block';
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!isSelecting) return;
+      const x = Math.min(e.clientX, selStartX);
+      const y = Math.min(e.clientY, selStartY);
+      const w = Math.abs(e.clientX - selStartX);
+      const h = Math.abs(e.clientY - selStartY);
+      selectionBox.style.left = x + 'px';
+      selectionBox.style.top = y + 'px';
+      selectionBox.style.width = w + 'px';
+      selectionBox.style.height = h + 'px';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (isSelecting) {
+        isSelecting = false;
+        selectionBox.style.display = 'none';
+      }
+    });
 
     icons.forEach(icon => {
       let isDraggingIcon = false, startX, startY, initX, initY;
 
       icon.addEventListener('pointerdown', (e) => {
+        icons.forEach(ic => ic.classList.remove('selected'));
+        icon.classList.add('selected');
         isDraggingIcon = true;
         startX = e.clientX;
         startY = e.clientY;
@@ -723,7 +1519,7 @@
         initY = icon.offsetTop;
         icon.style.zIndex = 50;
         icon.setPointerCapture(e.pointerId);
-        e.preventDefault(); 
+        e.stopPropagation();
       });
 
       icon.addEventListener('pointermove', (e) => {
@@ -740,7 +1536,6 @@
         icon.style.zIndex = 10;
         icon.releasePointerCapture(e.pointerId);
         
-        // Comprobar Colisión con la papelera (Easter Egg)
         if (icon.id !== 'icon-papelera') {
           const binRect = recycleBin.getBoundingClientRect();
           const iconRect = icon.getBoundingClientRect();
@@ -751,21 +1546,111 @@
             iconRect.top < binRect.bottom &&
             iconRect.bottom > binRect.top
           ) {
-            // ¡Colisión detectada! Mostrar diálogo de error
+            playSound('error');
             document.getElementById('error-dialog').classList.remove('hidden');
-            // Devolvemos el icono a su posición original antes de soltar
             icon.style.left = initX + 'px';
             icon.style.top = initY + 'px';
           }
         }
       });
 
-      // Sistema Clásico XP: Doble clic para abrir ventana
       icon.addEventListener('dblclick', () => {
         const winId = icon.getAttribute('data-win');
         if (winId) openWindow(winId);
       });
     });
+
+    // --- ASISTENTE XP TIPS ---
+    const tips = [
+      "🛡️ Pulsa el escudo en la esquina inferior derecha para abrir Akil Defender y lanzar un escaneo de seguridad.",
+      "🥋 ¿Sabías que es Cinturón Marrón de Karate y título de Buceo Open Water? ¡Disciplina total!",
+      "💻 Abre Habilidades.txt para ver su experiencia con Kali Linux, Windows Server, Nmap, Wireshark y VirtualBox.",
+      "🗑️ Curiosidad: Intenta arrastrar cualquier archivo hacia la Papelera del escritorio...",
+      "🐙 En Contacto.txt tienes acceso directo a su GitHub (github.com/AkilEspa), LinkedIn, correo y teléfono."
+    ];
+    let currentTip = 0;
+    function nextAssistantTip() {
+      currentTip = (currentTip + 1) % tips.length;
+      document.getElementById('assistant-text').innerText = tips[currentTip];
+      playSound('click');
+    }
+
+    // --- COPIAR AL PORTAPAPELES ---
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text);
+      const original = btn.innerText;
+      btn.innerText = '✅ ¡Copiado!';
+      playSound('success');
+      setTimeout(() => btn.innerText = original, 1800);
+    }
+
+    // --- TERMINAL INTERACTIVA DE CIBERSEGURIDAD ---
+    const termInput = document.getElementById('terminal-input');
+    const termOutput = document.getElementById('terminal-output');
+    const termBody = document.getElementById('terminal-body');
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = termInput.value.trim();
+        termInput.value = '';
+        if (cmd) runTerminalCmd(cmd);
+      }
+    });
+
+    function runTerminalCmd(rawCmd) {
+      const cmd = rawCmd.toLowerCase();
+      playSound('click');
+
+      if (cmd === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+      }
+
+      const line = document.createElement('div');
+      line.innerHTML = `<span class="text-cyan-400 font-bold">akil@sec-lab:~$</span> <span class="text-white">${rawCmd}</span>`;
+      termOutput.appendChild(line);
+
+      const res = document.createElement('div');
+      res.className = 'text-gray-200 pl-2 border-l-2 border-green-500 my-1';
+
+      if (cmd === 'help') {
+        res.innerHTML = `
+          Comandos disponibles:<br>
+          • <span class="text-yellow-300">whoami</span> : Muestra el perfil resumido de Akil.<br>
+          • <span class="text-yellow-300">scan</span> : Ejecuta auditoría de competencias y fortalezas.<br>
+          • <span class="text-yellow-300">skills</span> : Lista sistemas operativos, herramientas de ciberseguridad y lenguajes.<br>
+          • <span class="text-yellow-300">proyectos</span> : Lista los proyectos destacados.<br>
+          • <span class="text-yellow-300">contact</span> : Datos de contacto directo y GitHub.<br>
+          • <span class="text-yellow-300">clear</span> : Limpia la consola.
+        `;
+      } else if (cmd === 'whoami') {
+        res.innerHTML = `<strong>Akil Espadas Jiménez</strong> | Estudiante de 4º Ing. Informática (UCLM) | Enfoque: <strong>Ciberseguridad</strong> | Ubicación: Ciudad Real (Vehículo propio).`;
+      } else if (cmd.includes('scan')) {
+        res.innerHTML = `
+          <span class="text-cyan-300">Iniciando Nmap 7.94 sobre objetivo: Akil_Espadas...</span><br>
+          [✔] PUERTO 22/TCP (SSH - Resiliencia Técnica): <span class="text-green-400 font-bold">ABIERTO (Alta tolerancia al estrés)</span><br>
+          [✔] PUERTO 80/TCP (Desarrollo Web & Java/Python/Bash): <span class="text-green-400 font-bold">ABIERTO</span><br>
+          [✔] PUERTO 443/TCP (Wireshark, Nmap, Packet Tracer & CVE-41892): <span class="text-green-400 font-bold">VERIFICADO</span><br>
+          [✔] SISTEMAS: <span class="text-yellow-300">Linux / Kali Linux, Windows Server, VirtualBox / VMware</span><br>
+          <span class="text-green-400 font-bold">Resultado: Candidato 100% apto para incorporación inmediata.</span>
+        `;
+      } else if (cmd.includes('skills')) {
+        res.innerHTML = `
+          <strong>Ciberseguridad & Redes:</strong> Nmap, Wireshark, Cisco Packet Tracer, Análisis CVE.<br>
+          <strong>Sistemas & Virtualización:</strong> Linux / Kali Linux, Windows Server, VirtualBox, VMware, Bash.<br>
+          <strong>Lenguajes & Herramientas:</strong> Java (Avanzado), Python (Medio), C (Medio), C++, HTML, Git/GitHub, Visual Paradigm.
+        `;
+      } else if (cmd.includes('proyectos')) {
+        res.innerHTML = `1. Análisis Vulnerabilidad CVE-41892 | 2. Redes Seguras UAH | 3. E-commerce BM Pozuelo | 4. Alquiler Bicis (Tokens) | 5. NLP Machine Learning | 6. IPOKemon | 7. Compresor Multimedia | 8. PeTracker IA.`;
+      } else if (cmd.includes('contact')) {
+        res.innerHTML = `GitHub: <span class="text-cyan-300">github.com/AkilEspa</span> | Email: <span class="text-cyan-300">akil.espadas@gmail.com</span> | Tel: <span class="text-cyan-300">665 198 920</span>`;
+      } else {
+        res.innerHTML = `<span class="text-red-400">Comando no reconocido: '${rawCmd}'. Escribe 'help' para ver opciones.</span>`;
+      }
+
+      termOutput.appendChild(res);
+      termBody.scrollTop = termBody.scrollHeight;
+    }
 
     // --- LÓGICA DEL JUEGO AKIL.EXE ---
     const canvas = document.getElementById('gameCanvas');
@@ -783,7 +1668,7 @@
     scoreElement.innerText = highScore;
 
     const GRAVITY = 0.6;
-    const JUMP_FORCE = 11;
+    const JUMP_FORCE = 11.5;
     const GROUND_HEIGHT = 50;
     const BASE_SPEED = 6;
 
@@ -797,7 +1682,15 @@
     };
 
     let obstacles = [];
-    const stages = ["Media ≥ 9", "UCLM ESI", "Inglés B2", "Open Water", "Karate", "CVE-41892", "Voluntariado", "Ciberseguridad"];
+    let bonuses = [];
+    let particles = [];
+    let clouds = [
+      { x: 120, y: 45, speed: 0.6 },
+      { x: 420, y: 70, speed: 0.4 },
+      { x: 680, y: 35, speed: 0.8 }
+    ];
+
+    const stages = ["Media ≥ 9", "UCLM ESI", "Inglés B2", "Kali Linux", "Wireshark", "CVE-41892", "Nmap", "Ciberseguridad"];
     
     function handleJump(e) {
       const winAkil = document.getElementById('win-akil');
@@ -812,6 +1705,7 @@
         } else if (akil.grounded) {
           akil.dy = -JUMP_FORCE;
           akil.grounded = false;
+          playSound('click');
         }
       }
     }
@@ -826,6 +1720,8 @@
       frames = 0;
       score = 0;
       obstacles = [];
+      bonuses = [];
+      particles = [];
       akil.y = canvas.height - GROUND_HEIGHT - akil.height;
       akil.dy = 0;
       akil.grounded = true;
@@ -837,22 +1733,45 @@
     function stopGame() {
       gameRunning = false;
       cancelAnimationFrame(animationId);
+      playSound('error');
       overlay.style.display = 'flex';
       title.innerText = "¡TROPEZASTE!";
       title.classList.replace('text-yellow-300', 'text-red-400');
-      subtitle.innerText = `Puntuación: ${Math.floor(score)}`;
+      subtitle.innerText = `Puntuación final: ${Math.floor(score)} pts`;
       
       if (Math.floor(score) > highScore) {
         highScore = Math.floor(score);
         localStorage.setItem('akilHighScoreXP', highScore);
         scoreElement.innerText = highScore;
-        subtitle.innerText += " - ¡NUEVO RÉCORD ESTABLECIDO!";
+        subtitle.innerText += " - 🏆 ¡NUEVO RÉCORD!";
       }
     }
 
     function drawStaticBackground() {
-      ctx.fillStyle = '#87CEEB';
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height - GROUND_HEIGHT);
+      skyGrad.addColorStop(0, '#5bb5f0');
+      skyGrad.addColorStop(1, '#bae6fd');
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(720, 55, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      clouds.forEach(c => {
+        if (gameRunning) {
+          c.x -= c.speed;
+          if (c.x < -80) c.x = canvas.width + 60;
+        }
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 18, 0, Math.PI * 2);
+        ctx.arc(c.x + 18, c.y - 5, 22, 0, Math.PI * 2);
+        ctx.arc(c.x + 38, c.y, 16, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
       ctx.fillStyle = '#8B4513';
       ctx.fillRect(0, canvas.height - GROUND_HEIGHT, canvas.width, GROUND_HEIGHT);
       ctx.fillStyle = '#228B22';
@@ -871,20 +1790,17 @@
       let cx = akil.x + akil.width / 2;
       let cy = akil.y + 20;
 
-      // Cabeza
       ctx.beginPath();
       ctx.arc(cx + 2, cy - 12, 10, 0, Math.PI * 2);
       ctx.fillStyle = '#ffcc99'; 
       ctx.fill();
       ctx.stroke();
 
-      // Cuerpo
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx, cy + 20);
       ctx.stroke();
 
-      // Brazos y piernas
       if (!akil.grounded) {
         ctx.beginPath(); ctx.moveTo(cx, cy + 3); ctx.lineTo(cx - 15, cy - 8); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(cx, cy + 3); ctx.lineTo(cx + 15, cy - 12); ctx.stroke();
@@ -911,7 +1827,7 @@
       ctx.font = 'bold 16px Tahoma';
       const textWidth = ctx.measureText(text).width;
       const width = Math.max(70, textWidth + 30);
-      const height = 40 + Math.random() * 20;
+      const height = 40 + Math.random() * 18;
       
       obstacles.push({
         x: canvas.width,
@@ -920,6 +1836,28 @@
         height: height,
         text: text
       });
+
+      if (Math.random() < 0.45) {
+        bonuses.push({
+          x: canvas.width + width + 90,
+          y: canvas.height - GROUND_HEIGHT - 125,
+          size: 24,
+          collected: false
+        });
+      }
+    }
+
+    function createParticles(x, y, color) {
+      for (let i = 0; i < 10; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          life: 25,
+          color: color
+        });
+      }
     }
 
     function gameLoop() {
@@ -948,13 +1886,35 @@
         h: akil.height - hitToleranceY
       };
 
-      let currentSpeed = BASE_SPEED + (score / 400); 
+      let currentSpeed = BASE_SPEED + (score / 450); 
 
-      if (frames > 50 && Math.random() < 0.02) {
-        if(obstacles.length === 0 || canvas.width - obstacles[obstacles.length-1].x > 300) {
+      if (frames > 50 && Math.random() < 0.022) {
+        if(obstacles.length === 0 || canvas.width - obstacles[obstacles.length-1].x > 310) {
             spawnObstacle();
         }
       }
+
+      for (let i = 0; i < bonuses.length; i++) {
+        let b = bonuses[i];
+        b.x -= currentSpeed;
+        if (!b.collected) {
+          ctx.font = '24px sans-serif';
+          ctx.fillText('🛡️', b.x, b.y + 20);
+
+          if (
+            pBox.x < b.x + b.size &&
+            pBox.x + pBox.w > b.x &&
+            pBox.y < b.y + b.size &&
+            pBox.y + pBox.h > b.y
+          ) {
+            b.collected = true;
+            score += 25;
+            playSound('bonus');
+            createParticles(b.x, b.y, '#3b82f6');
+          }
+        }
+      }
+      bonuses = bonuses.filter(b => b.x > -40 && !b.collected);
 
       for (let i = 0; i < obstacles.length; i++) {
         let obs = obstacles[i];
@@ -991,11 +1951,20 @@
 
       obstacles = obstacles.filter(obs => obs.x + obs.width > 0);
 
+      particles.forEach(pt => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life--;
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 5, 5);
+      });
+      particles = particles.filter(pt => pt.life > 0);
+
       score += 0.1;
       ctx.fillStyle = '#000';
       ctx.font = 'bold 20px Tahoma';
       ctx.textAlign = 'right';
-      ctx.fillText(`Puntos: ${Math.floor(score)}`, canvas.width - 20, 30);
+      ctx.fillText(`Puntos: ${Math.floor(score)}`, canvas.width - 20, 32);
 
       frames++;
       if (gameRunning) {
