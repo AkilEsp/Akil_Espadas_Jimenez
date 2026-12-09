@@ -13,6 +13,11 @@
   <meta name="theme-color" content="#0058e6">
   <link rel="canonical" href="https://akilespa.github.io/">
 
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/png" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
   <!-- OPEN GRAPH / REDES SOCIALES (LINKEDIN, WHATSAPP, DISCORD) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -384,20 +389,31 @@
       border-color: #ffffe1 transparent transparent transparent;
     }
 
-    /* BOCADILLO DE TEXTO DENTRO DE LAS VENTANAS (arriba a la derecha, apuntando a Clippy) */
+    /* ASISTENTE CLIPPY FUERA DE LA VENTANA (arriba a la derecha, ligado a esa ventana) */
     .in-window-assistant-wrapper {
+      position: absolute;
+      bottom: calc(100% + 2px);
+      right: -3px;
       display: flex;
       justify-content: flex-end;
-      align-items: center;
-      width: 100%;
-      margin-bottom: 14px;
-      pointer-events: auto;
+      align-items: flex-end;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Si la ventana está maximizada o pegada arriba del todo, evita que Clippy se salga por arriba */
+    .xp-window.maximized .in-window-assistant-wrapper,
+    .xp-window.clippy-dock-inside .in-window-assistant-wrapper {
+      bottom: auto;
+      top: 40px;
+      right: 16px;
     }
 
     .clippy-window-group {
       display: inline-flex;
       align-items: center;
-      max-width: 100%;
+      pointer-events: auto;
+      max-width: min(460px, 92vw);
     }
 
     .clippy-speech-bubble {
@@ -405,9 +421,9 @@
       background: #ffffe1;
       border: 1.5px solid #000000;
       border-radius: 12px;
-      padding: 8px 13px;
-      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.16);
-      max-width: 410px;
+      padding: 7px 12px;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.28);
+      max-width: 390px;
       margin-right: 12px;
       color: #111827;
     }
@@ -469,15 +485,15 @@
         white-space: nowrap;
       }
 
+      /* Margen superior de 76px en móvil para que Clippy quede arriba a la derecha fuera de la ventana */
       .xp-window:not(#welcome-screen .xp-window):not(#error-dialog) {
         left: 2vw !important;
-        top: 1.5vh !important;
-        top: 1.5dvh !important;
+        top: 76px !important;
         width: 96vw !important;
         max-width: 96vw !important;
-        height: calc(100vh - 50px) !important;
-        height: calc(100dvh - 50px) !important;
-        max-height: calc(100dvh - 50px) !important;
+        height: calc(100vh - 118px) !important;
+        height: calc(100dvh - 118px) !important;
+        max-height: calc(100dvh - 118px) !important;
       }
 
       #error-dialog {
@@ -497,9 +513,13 @@
         padding: 6px;
       }
 
+      .clippy-window-group {
+        max-width: 94vw;
+      }
+
       .clippy-speech-bubble {
-        max-width: calc(100% - 62px);
-        padding: 6px 10px;
+        max-width: calc(94vw - 58px);
+        padding: 5px 9px;
       }
     }
   </style>
@@ -681,7 +701,10 @@
   </div>
 
   <!-- VENTANA: ANTIVIRUS AKIL DEFENDER -->
-  <div id="win-antivirus" class="xp-window hidden w-[85vw] max-w-[850px] h-[600px]" style="top: 7vh; left: 12vw;">
+  <div id="win-antivirus" class="xp-window hidden w-[85vw] max-w-[850px] h-[580px]" style="top: 10vh; left: 12vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="antivirus"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">🛡️ Akil Defender - Centro de Seguridad y Ciberseguridad</span>
       <div class="flex gap-1">
@@ -691,9 +714,6 @@
       </div>
     </div>
     <div class="window-content bg-[#f4f7fc] space-y-5">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="antivirus"></div>
-
       <!-- Cabecera de estado verde estilo Antivirus -->
       <div class="bg-gradient-to-r from-green-700 to-emerald-600 text-white p-4 sm:p-5 rounded-lg shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-green-800 text-center sm:text-left">
         <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
@@ -767,6 +787,9 @@
 
   <!-- Ventana de Descarga del CV -->
   <div id="win-descarga-cv" class="xp-window hidden w-[460px] max-w-[95vw] shadow-2xl" style="top: 22%; left: 32%;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="descarga-cv"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">📥 Descarga de Archivo - CV Oficial</span>
       <div class="flex gap-1">
@@ -775,9 +798,6 @@
       </div>
     </div>
     <div class="window-content bg-[#ece9d8] p-4 sm:p-6 m-0 border-none border-b border-gray-400">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="descarga-cv"></div>
-
       <div class="flex gap-4 items-center mb-5">
         <img src="https://win98icons.alexmeub.com/icons/png/file_pdf-1.png" alt="PDF" class="w-14 h-14 sm:w-16 sm:h-16 pointer-events-none shrink-0">
         <div>
@@ -800,7 +820,10 @@
   </div>
 
   <!-- Ventana: Terminal de Ciberseguridad (Terminal_Sec.exe) -->
-  <div id="win-terminal" class="xp-window hidden w-[85vw] max-w-[850px] h-[540px]" style="top: 8vh; left: 15vw;">
+  <div id="win-terminal" class="xp-window hidden w-[85vw] max-w-[850px] h-[520px]" style="top: 10vh; left: 15vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="terminal"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">💻 C:\WINDOWS\system32\Terminal_Sec.exe</span>
       <div class="flex gap-1">
@@ -818,9 +841,6 @@
       <button onclick="runTerminalCmd('clear')" class="px-2 py-1 bg-gray-300 text-black font-bold rounded hover:bg-gray-400 cursor-pointer">clear</button>
     </div>
     <div id="terminal-body" onclick="document.getElementById('terminal-input').focus()" class="bg-[#0c0c0c] text-[#00ff41] font-terminal p-3 sm:p-4 flex-1 overflow-y-auto text-xs sm:text-sm leading-relaxed select-text cursor-text">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper font-sans" data-win-assistant="terminal"></div>
-
       <div class="text-gray-400 mb-2">Akil Security OS [Versión 4.0.2026] — Entorno de Auditoría y Portfolio</div>
       <div class="text-yellow-300 mb-4">Escribe <span class="text-white font-bold">'help'</span> para ver los comandos disponibles o pulsa los botones superiores.</div>
       <div id="terminal-output" class="space-y-2"></div>
@@ -832,7 +852,10 @@
   </div>
 
   <!-- Ventana: Sobre Mi -->
-  <div id="win-sobre-mi" class="xp-window hidden w-[80vw] h-[80vh] max-w-[1000px] max-h-[800px]" style="top: 5vh; left: 8vw;">
+  <div id="win-sobre-mi" class="xp-window hidden w-[80vw] h-[78vh] max-w-[1000px] max-h-[800px]" style="top: 10vh; left: 8vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="sobre-mi"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">📝 Sobre_Mi.txt - Bloc de notas</span>
       <div class="flex gap-1">
@@ -842,9 +865,6 @@
       </div>
     </div>
     <div class="window-content space-y-6">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="sobre-mi"></div>
-
       <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Información Personal</h2>
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -871,7 +891,10 @@
   </div>
 
   <!-- Ventana: Experiencia -->
-  <div id="win-experiencia" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 8vh; left: 10vw;">
+  <div id="win-experiencia" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 10vh; left: 10vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="experiencia"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">💼 Experiencia.txt - Bloc de notas</span>
       <div class="flex gap-1">
@@ -881,9 +904,6 @@
       </div>
     </div>
     <div class="window-content space-y-6 sm:space-y-8">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="experiencia"></div>
-
       <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Experiencia Profesional y General</h2>
       <p class="text-base sm:text-lg text-gray-700">Aunque me encuentro buscando mi primera oportunidad en el sector estrictamente tecnológico, poseo experiencia práctica en otros sectores que me ha dotado de una excelente ética de trabajo, responsabilidad y habilidades manuales/técnicas.</p>
 
@@ -913,6 +933,9 @@
 
   <!-- Ventana: Educacion -->
   <div id="win-educacion" class="xp-window hidden w-[75vw] h-[75vh] max-w-[900px] max-h-[750px]" style="top: 10vh; left: 12vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="educacion"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">🎓 Educacion.txt - Bloc de notas</span>
       <div class="flex gap-1">
@@ -922,9 +945,6 @@
       </div>
     </div>
     <div class="window-content space-y-6">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="educacion"></div>
-
       <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Formación Académica</h2>
       
       <div class="p-5 sm:p-6 bg-blue-50 border-l-4 border-blue-600 mb-6 shadow-sm">
@@ -960,7 +980,10 @@
   </div>
 
   <!-- Ventana: Habilidades -->
-  <div id="win-habilidades" class="xp-window hidden w-[84vw] h-[85vh] max-w-[1050px] max-h-[850px]" style="top: 4vh; left: 8vw;">
+  <div id="win-habilidades" class="xp-window hidden w-[84vw] h-[80vh] max-w-[1050px] max-h-[850px]" style="top: 10vh; left: 8vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="habilidades"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">⚡ Habilidades.txt - Stack Técnico, Ciberseguridad y Soft Skills</span>
       <div class="flex gap-1">
@@ -970,9 +993,6 @@
       </div>
     </div>
     <div class="window-content space-y-6 sm:space-y-8">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="habilidades"></div>
-
       <h2 class="text-2xl sm:text-3xl font-bold text-blue-900 border-b-2 border-blue-200 pb-2">Competencias Digitales y Ciberseguridad (Hard Skills)</h2>
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -1108,7 +1128,10 @@
   </div>
 
   <!-- Ventana: Proyectos -->
-  <div id="win-proyectos" class="xp-window hidden w-[90vw] h-[85vh] max-w-[1200px] max-h-[900px]" style="top: 5vh; left: 5vw;">
+  <div id="win-proyectos" class="xp-window hidden w-[90vw] h-[80vh] max-w-[1200px] max-h-[900px]" style="top: 10vh; left: 5vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="proyectos"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">📁 C:\Akil\MIS_PROYECTOS (Portfolio Completo)</span>
       <div class="flex gap-1">
@@ -1118,9 +1141,6 @@
       </div>
     </div>
     <div class="window-content bg-gray-100 space-y-6 sm:space-y-8">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="proyectos"></div>
-      
       <h2 class="text-2xl sm:text-3xl font-bold text-center text-blue-900 mb-6">Mis Proyectos Tecnológicos</h2>
 
       <!-- Proyecto 1: Ciberseguridad -->
@@ -1280,6 +1300,9 @@
 
   <!-- Ventana: Contacto -->
   <div id="win-contacto" class="xp-window hidden w-[520px] max-w-[95vw] shadow-2xl" style="top: 14vh; left: 28vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="contacto"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">📧 Contacto.txt</span>
       <div class="flex gap-1">
@@ -1288,9 +1311,6 @@
       </div>
     </div>
     <div class="window-content space-y-4">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper" data-win-assistant="contacto"></div>
-
       <h2 class="text-xl sm:text-2xl text-blue-900 font-bold mb-4 border-b-2 border-blue-200 pb-2">Información de Contacto Directo</h2>
       <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center gap-2">
         <div class="min-w-0">
@@ -1324,7 +1344,10 @@
   </div>
 
   <!-- Ventana: Juego (Akil.exe) -->
-  <div id="win-akil" class="xp-window hidden w-[80vw] max-w-[800px] h-[560px]" style="top: 10vh; left: 12vw;">
+  <div id="win-akil" class="xp-window hidden w-[80vw] max-w-[800px] h-[540px]" style="top: 10vh; left: 12vw;">
+    <!-- Clippy con bocadillo fuera de la ventana, arriba a la derecha -->
+    <div class="in-window-assistant-wrapper" data-win-assistant="akil"></div>
+
     <div class="xp-titlebar">
       <span class="truncate">🎮 Akil.exe - Carrera hacia la Ciberseguridad</span>
       <div class="flex gap-1">
@@ -1342,9 +1365,6 @@
     </div>
     
     <div class="bg-black p-2 flex-1 flex flex-col rounded-b-lg overflow-hidden">
-      <!-- Clippy con bocadillo arriba a la derecha -->
-      <div class="in-window-assistant-wrapper px-1 pt-1" data-win-assistant="akil"></div>
-
       <div class="relative w-full bg-[#87CEEB] overflow-hidden border-4 border-gray-600 rounded flex-1">
         <canvas id="gameCanvas" width="800" height="350" class="w-full h-full cursor-pointer block"></canvas>
         
@@ -1495,7 +1515,7 @@
       `;
     }
 
-    // Textos específicos del bocadillo dentro de cada ventana abierta
+    // Textos específicos del bocadillo de cada ventana abierta
     const windowAssistantMessages = {
       'sobre-mi': 'Aquí tienes el <strong>perfil personal de Akil</strong>, su nivel B2 de inglés, carnet de conducir y su trayectoria deportiva y de voluntariado.',
       'experiencia': 'Esta es su <strong>experiencia laboral</strong>: instalación eléctrica en camperizaciones, gestión agrícola y atención, demostrando gran ética de trabajo.',
@@ -1518,7 +1538,7 @@
         desktopSlot.innerHTML = getClippySVG(60);
       }
 
-      // Renderizar Clippy + bocadillo en la parte superior derecha de cada ventana
+      // Renderizar Clippy + bocadillo en la esquina superior derecha exterior de cada ventana
       document.querySelectorAll('[data-win-assistant]').forEach(wrapper => {
         const winId = wrapper.getAttribute('data-win-assistant');
         const msg = windowAssistantMessages[winId] || 'Explorando ventana de Akil OS.';
@@ -1532,6 +1552,30 @@
         `;
       });
     }
+
+    // Evita que Clippy se salga por arriba si una ventana se arrastra al borde superior del navegador
+    function updateClippyDockPosition(win) {
+      if (!win) return;
+      if (win.classList.contains('maximized')) {
+        win.classList.remove('clippy-dock-inside');
+        return;
+      }
+      const rect = win.getBoundingClientRect();
+      if (rect.top < 72) {
+        win.classList.add('clippy-dock-inside');
+      } else {
+        win.classList.remove('clippy-dock-inside');
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      openWindows.forEach(id => {
+        const w = document.getElementById('win-' + id);
+        if (w && !w.classList.contains('hidden')) {
+          updateClippyDockPosition(w);
+        }
+      });
+    });
 
     function dismissDesktopAssistant() {
       desktopAssistantDismissed = true;
@@ -1678,6 +1722,7 @@
         openWindows.add(id);
         win.classList.remove('hidden');
         bringToFront(win);
+        updateClippyDockPosition(win);
         syncAssistants();
         playSound('click');
 
@@ -1695,7 +1740,7 @@
       if (win) {
         openWindows.delete(id);
         win.classList.add('hidden');
-        win.classList.remove('maximized');
+        win.classList.remove('maximized', 'clippy-dock-inside');
       }
       if (id === 'akil') stopGame();
       playSound('click');
@@ -1718,6 +1763,7 @@
       if (win) {
         win.classList.toggle('maximized');
         bringToFront(win);
+        updateClippyDockPosition(win);
         playSound('click');
       }
     }
@@ -1757,6 +1803,7 @@
           if (win.classList.contains('hidden')) {
             win.classList.remove('hidden');
             bringToFront(win);
+            updateClippyDockPosition(win);
             syncAssistants();
             playSound('click');
           } else if (parseInt(win.style.zIndex || 0) === topVisibleZ) {
@@ -1795,6 +1842,7 @@
         if (!isDragging) return;
         win.style.left = (initialX + e.clientX - startX) + 'px';
         win.style.top = Math.max(0, initialY + e.clientY - startY) + 'px';
+        updateClippyDockPosition(win);
       });
 
       document.addEventListener('mouseup', () => {
@@ -1972,7 +2020,7 @@
       "🛡️ Pulsa el escudo en la esquina inferior derecha para abrir Akil Defender y lanzar un escaneo de seguridad.",
       "🥋 ¿Sabías que Akil tiene el Cinturón Marrón de Karate y título de Buceo Open Water? ¡Disciplina total!",
       "💻 Abre Habilidades.txt para ver su experiencia con Kali Linux, Windows Server, Nmap, Wireshark y VirtualBox.",
-      "💬 Al abrir cualquier ventana apareceré arriba a la derecha con un bocadillo explicándote qué estás viendo.",
+      "💬 Al abrir cualquier ventana apareceré fuera de ella arriba a la derecha con un bocadillo para no estorbar.",
       "🐙 En Contacto.txt tienes acceso directo a su GitHub (github.com/AkilEspa), LinkedIn, correo y teléfono."
     ];
     let currentTip = 0;
