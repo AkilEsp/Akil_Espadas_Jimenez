@@ -9,10 +9,11 @@
   <meta name="robots" content="max-image-preview:large">
   <meta name="theme-color" content="#0058e6">
   <link rel="canonical" href="https://akilesp.github.io/Akil_Espadas_Jimenez/">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Akil Espadas Jiménez">
   <meta property="og:url" content="https://akilesp.github.io/Akil_Espadas_Jimenez/">
   <meta property="og:title" content="Akil Espadas Jiménez | Portfolio y CV">
   <meta property="og:description" content="Portfolio y currículum de Akil Espadas Jiménez, estudiante de Ingeniería Informática en la UCLM. Proyectos de ciberseguridad, redes y desarrollo de software.">
@@ -30,6 +31,7 @@
     "url": "https://akilesp.github.io/Akil_Espadas_Jimenez/",
     "name": "Akil Espadas Jiménez | Portfolio y CV de Ingeniería Informática",
     "inLanguage": "es",
+    "primaryImageOfPage": "https://akilesp.github.io/Akil_Espadas_Jimenez/fotoCV.jpeg",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://akilesp.github.io/Akil_Espadas_Jimenez/#akil-espadas-jimenez",
@@ -335,7 +337,42 @@
       display: none;
     }
 
-    /* BOCADILLO DE TEXTO EN EL ESCRITORIO (apuntando hacia abajo a Clippy) */
+    /* Iconos de la interfaz */
+    .icon-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .ui-icon {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.2em;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tray-button {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 26px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .tray-button:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 3px;
+    }
+
+    /* Bocadillo de Clippy en el escritorio */
     #assistant-bubble {
       position: relative;
       background: #ffffe1;
@@ -344,6 +381,29 @@
       padding: 10px 12px;
       box-shadow: 2px 3px 10px rgba(0, 0, 0, 0.28);
       margin-bottom: 14px;
+    }
+
+    .assistant-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #dfcf93;
+    }
+
+    .assistant-controls button {
+      padding: 2px 6px;
+      border: 1px solid #b9a764;
+      border-radius: 3px;
+      background: #fff3bd;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .assistant-controls button:hover {
+      background: #ffe99b;
     }
 
     #assistant-bubble::before {
@@ -509,6 +569,38 @@
 </head>
 <body>
 
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ui-shield" viewBox="0 0 24 24">
+      <path d="M12 3 20 6v5c0 4.5-3 7.7-8 10-5-2.3-8-5.5-8-10V6l8-3Z M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="ui-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>
+    </symbol>
+    <symbol id="ui-warning" viewBox="0 0 24 24">
+      <path d="m12 3 10 17H2L12 3Zm0 6v4m0 3v.1"/>
+    </symbol>
+    <symbol id="ui-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6"/>
+      <path d="m15 15 5 5"/>
+    </symbol>
+    <symbol id="ui-external" viewBox="0 0 24 24">
+      <path d="M13 5h6v6m0-6-8 8m7 1v5H5V6h5"/>
+    </symbol>
+    <symbol id="ui-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 5H6a2 2 0 0 0-2 2v9"/>
+    </symbol>
+    <symbol id="ui-volume" viewBox="0 0 24 24">
+      <path d="M4 10v4h4l4 4V6l-4 4H4Zm11-1a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+    </symbol>
+    <symbol id="ui-volume-muted" viewBox="0 0 24 24">
+      <path d="M4 10v4h4l4 4V6l-4 4H4Zm12 0 4 4m0-4-4 4"/>
+    </symbol>
+    <symbol id="ui-play" viewBox="0 0 24 24">
+      <path d="m8 5 11 7-11 7z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <!-- 1. PANTALLA DE BIENVENIDA / LOGIN XP -->
   <header id="welcome-screen" class="fixed inset-0 flex items-center justify-center bg-black/65 backdrop-blur-md p-2" style="z-index: 99999;">
     <div class="xp-window w-[96%] sm:w-[740px] max-w-full max-h-[92dvh]" style="position: relative;">
@@ -533,11 +625,11 @@
           <p class="mb-3">Estudio Ingeniería Informática en la Universidad de Castilla-La Mancha (UCLM), en Ciudad Real. Me interesan la ciberseguridad, la administración de sistemas Linux y la seguridad de redes.</p>
           <p class="mb-4">En mi portfolio encontrarás proyectos de arquitectura de redes con Cisco Packet Tracer, desarrollo de una tienda para BM Pozuelo y visión artificial con PeTracker. Busco mi primera oportunidad profesional en el sector IT.</p>
           <div class="flex flex-col items-center justify-center text-center gap-3 mt-4 pt-4 border-t border-gray-300">
-            <span class="desktop-entry text-xs text-gray-600 italic text-center">💡 Toca o haz doble clic en los iconos del escritorio.</span>
+            <span class="desktop-entry text-xs text-gray-600 italic text-center">Toca o haz doble clic en los iconos del escritorio.</span>
             <button type="button" onclick="enterDesktop()" class="desktop-entry w-full sm:w-auto px-6 py-2.5 border-2 border-blue-800 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-md hover:from-blue-400 hover:to-blue-600 font-bold text-base sm:text-lg rounded active:translate-y-[2px] cursor-pointer">
-              Entrar al Escritorio ➡️
+              Entrar al escritorio
             </button>
-            <a href="CV_Akil_Espadas_Jimenez.pdf" download class="text-sm font-bold text-blue-800 underline hover:text-blue-600">Descargar currículum (CV en PDF)</a>
+            <a href="CV_Akil_Espadas_Jimenez.pdf" download class="text-sm font-bold text-blue-800 underline hover:text-blue-600"><svg class="ui-icon" aria-hidden="true"><use href="#ui-download"/></svg> Descargar currículum (CV en PDF)</a>
           </div>
         </div>
       </div>
@@ -603,7 +695,7 @@
     <!-- WIDGET DE ESCRITORIO (Visible en tablets/PC) -->
     <aside id="desktop-widget" class="hidden md:block absolute top-5 right-5 w-[310px] bg-[#ece9d8]/95 border-2 border-[#0058e6] rounded-t-lg shadow-xl z-10 backdrop-blur-sm">
       <div class="bg-gradient-to-r from-[#0058e6] to-[#3a93ff] text-white text-xs font-bold px-3 py-1.5 flex justify-between items-center rounded-t">
-        <span>📌 Panel Rápido - Akil OS</span>
+        <span>Accesos rápidos</span>
         <span class="cursor-pointer hover:text-yellow-300" onclick="document.getElementById('desktop-widget').style.display='none'" title="Ocultar gadget">✕</span>
       </div>
       <div class="p-3.5 text-xs text-gray-800 space-y-3">
@@ -621,22 +713,22 @@
             <div class="text-[11px] text-gray-600">Proyectos IT</div>
           </div>
           <div class="bg-white p-2 border border-gray-300 rounded cursor-pointer hover:bg-blue-50" onclick="openWindow('antivirus')">
-            <div class="font-bold text-lg text-green-700">🛡️</div>
+            <div class="text-lg text-green-700"><svg class="ui-icon" aria-hidden="true"><use href="#ui-shield"/></svg></div>
             <div class="text-[11px] text-gray-600">Akil Defender</div>
           </div>
         </div>
         <div class="space-y-1.5 pt-1">
           <button onclick="openWindow('proyectos')" class="w-full py-1.5 px-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
-            <span>📁 Ver Portfolio con Fotos</span><span>→</span>
+            <span>Ver proyectos</span><span aria-hidden="true">→</span>
           </button>
           <button onclick="openWindow('antivirus')" class="w-full py-1.5 px-2 bg-green-700 hover:bg-green-600 text-white font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
-            <span>🛡️ Abrir Akil Defender</span><span>→</span>
+            <span>Abrir Akil Defender</span><span aria-hidden="true">→</span>
           </button>
           <button onclick="openWindow('terminal')" class="w-full py-1.5 px-2 bg-gray-800 hover:bg-gray-700 text-green-400 font-terminal font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
-            <span>💻 Ejecutar Terminal Sec</span><span>→</span>
+            <span>Abrir Terminal Sec</span><span aria-hidden="true">→</span>
           </button>
           <button onclick="openWindow('descarga-cv')" class="w-full py-1.5 px-2 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded text-left flex justify-between items-center shadow-sm cursor-pointer">
-            <span>📥 Descargar CV en PDF</span><span>→</span>
+            <span>Descargar CV en PDF</span><span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -645,21 +737,19 @@
     <!-- ASISTENTE CLIPPY EN EL ESCRITORIO CON BOCADILLO (Se oculta al abrir ventanas) -->
     <div id="xp-assistant" class="fixed bottom-11 right-3 sm:bottom-12 sm:right-5 z-40 flex flex-col items-end max-w-[270px] sm:max-w-[300px]">
       <div id="assistant-bubble" class="text-xs text-gray-900">
-        <button onclick="dismissDesktopAssistant()" class="absolute top-1.5 right-2.5 text-gray-500 hover:text-black font-bold cursor-pointer" title="Ocultar asistente">✕</button>
-        <p id="assistant-text" class="pr-4 leading-relaxed">
-          📎 <strong>¡Hola! Parece que estás viendo el portfolio de Akil.</strong> Abre cualquier archivo o pulsa el escudo 🛡️ de abajo para abrir <em>Akil Defender</em>.
-        </p>
-        <div class="mt-2 pt-1.5 border-t border-amber-300 flex justify-between items-center gap-2">
-          <button onclick="nextAssistantTip()" class="text-[11px] bg-amber-200 hover:bg-amber-300 border border-amber-500 px-2 py-0.5 rounded font-bold cursor-pointer">
-            Siguiente tip 💡
-          </button>
-          <button onclick="openWindow('akil')" class="text-[11px] bg-blue-100 hover:bg-blue-200 border border-blue-400 px-2 py-0.5 rounded font-bold text-blue-900 cursor-pointer">
-            Jugar 🎮
-          </button>
+        <button type="button" onclick="dismissDesktopAssistant()" class="absolute top-1.5 right-2.5 text-gray-500 hover:text-black font-bold cursor-pointer" aria-label="Ocultar asistente" title="Ocultar asistente">✕</button>
+        <div class="pr-4 leading-relaxed" aria-live="polite">
+          <strong id="assistant-tip-title"></strong>
+          <p id="assistant-text"></p>
+        </div>
+        <div class="assistant-controls">
+          <button type="button" onclick="changeDesktopTip(-1)" aria-label="Consejo anterior">Anterior</button>
+          <button type="button" onclick="changeDesktopTip(1)" aria-label="Consejo siguiente">Siguiente</button>
+          <button type="button" id="assistant-tip-open" onclick="openDesktopTip()" hidden>Abrir</button>
         </div>
       </div>
       <!-- Clippy SVG animado (solo clip con ojos y cejas, sin boca) -->
-      <div id="desktop-clippy-slot" onclick="nextAssistantTip()" class="cursor-pointer p-1 hover:scale-105 transition drop-shadow-xl" title="Haz clic para otro consejo"></div>
+      <button type="button" id="desktop-clippy-slot" onclick="changeDesktopTip(1)" class="cursor-pointer p-1 hover:scale-105 transition drop-shadow-xl" aria-label="Siguiente consejo de Clippy" title="Siguiente consejo"></button>
     </div>
   </main>
 
@@ -670,7 +760,7 @@
       <div class="xp-close-btn" onclick="document.getElementById('error-dialog').classList.add('hidden')">X</div>
     </div>
     <div class="window-content bg-[#ece9d8] flex gap-4 items-center p-5 m-0 border-none border-b border-gray-400">
-      <div class="text-4xl sm:text-5xl">⚠️</div>
+      <div class="text-4xl sm:text-5xl text-amber-600"><svg class="ui-icon" aria-hidden="true"><use href="#ui-warning"/></svg></div>
       <div class="text-sm sm:text-base font-bold text-gray-800">¡Acción bloqueada por Akil Defender! No puedes borrar este portfolio.</div>
     </div>
     <div class="bg-[#ece9d8] p-3.5 flex justify-center m-0">
@@ -684,7 +774,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="antivirus"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">🛡️ Akil Defender - Centro de Seguridad y Ciberseguridad</span>
+      <span class="truncate">Akil Defender - Centro de Seguridad y Ciberseguridad</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('antivirus')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('antivirus')" title="Maximizar">□</div>
@@ -695,21 +785,21 @@
       <!-- Cabecera de estado verde estilo Antivirus -->
       <div class="bg-gradient-to-r from-green-700 to-emerald-600 text-white p-4 sm:p-5 rounded-lg shadow-md flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-green-800 text-center sm:text-left">
         <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-          <div class="text-4xl sm:text-5xl bg-white/20 p-2.5 sm:p-3 rounded-full">🛡️</div>
+          <div class="text-4xl sm:text-5xl bg-white/20 p-2.5 sm:p-3 rounded-full"><svg class="ui-icon" aria-hidden="true"><use href="#ui-shield"/></svg></div>
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-wide">AKIL DEFENDER SECURITY SUITE</h2>
-            <p class="text-green-100 text-xs sm:text-sm font-semibold mt-1">Estado de protección: <span class="bg-white text-green-800 px-2 py-0.5 rounded font-bold">ÓPTIMO Y ACTIVO</span></p>
+            <h2 class="text-xl sm:text-2xl font-bold">Akil Defender</h2>
+            <p class="text-green-100 text-xs sm:text-sm font-semibold mt-1">Demostración interactiva de ciberseguridad</p>
           </div>
         </div>
         <button id="defender-scan-btn" onclick="runDefenderScan()" class="w-full sm:w-auto px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold rounded shadow-md border-2 border-yellow-600 cursor-pointer shrink-0 active:translate-y-[1px]">
-          🔍 Analizar Ahora
+          <svg class="ui-icon" aria-hidden="true"><use href="#ui-search"/></svg> Iniciar simulación
         </button>
       </div>
 
       <!-- Barra de progreso del escaneo interactivo -->
       <div id="defender-scan-box" class="hidden bg-white border-2 border-blue-400 rounded-lg p-4 shadow-inner">
         <div class="flex justify-between text-xs sm:text-sm font-bold text-blue-900 mb-1.5 gap-2">
-          <span id="defender-scan-status">Iniciando motor heurístico de ciberseguridad...</span>
+          <span id="defender-scan-status">Preparando la demostración…</span>
           <span id="defender-scan-percent">0%</span>
         </div>
         <div class="w-full bg-gray-200 h-4 rounded-full overflow-hidden border border-gray-400">
@@ -722,7 +812,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-white p-4 border-l-4 border-green-600 rounded shadow-sm border border-gray-200">
           <div class="flex justify-between items-center mb-1 gap-2">
-            <h3 class="font-bold text-base sm:text-lg text-gray-900">🧱 Firewall y Seguridad de Red</h3>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900">Firewall y Seguridad de Red</h3>
             <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded shrink-0">ACTIVO</span>
           </div>
           <p class="text-sm text-gray-700">Segmentación de redes mediante <strong>VLANs</strong>, listas de control de acceso (<strong>ACLs</strong>) en <strong>Cisco Packet Tracer</strong>, auditoría de puertos con <strong>Nmap</strong> e inspección profunda de paquetes con <strong>Wireshark</strong>.</p>
@@ -730,7 +820,7 @@
 
         <div class="bg-white p-4 border-l-4 border-blue-600 rounded shadow-sm border border-gray-200">
           <div class="flex justify-between items-center mb-1 gap-2">
-            <h3 class="font-bold text-base sm:text-lg text-gray-900">🔬 Análisis de Vulnerabilidades</h3>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900">Análisis de Vulnerabilidades</h3>
             <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded shrink-0">VERIFICADO</span>
           </div>
           <p class="text-sm text-gray-700">Experiencia práctica en laboratorios de explotación controlada, análisis técnico de fallos críticos (como <strong>CVE-41892</strong>), aplicación de parches y bastión de sistemas.</p>
@@ -738,7 +828,7 @@
 
         <div class="bg-white p-4 border-l-4 border-purple-600 rounded shadow-sm border border-gray-200">
           <div class="flex justify-between items-center mb-1 gap-2">
-            <h3 class="font-bold text-base sm:text-lg text-gray-900">📦 Entornos Aislados (Sandboxing)</h3>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900">Entornos Aislados (Sandboxing)</h3>
             <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded shrink-0">OPERATIVO</span>
           </div>
           <p class="text-sm text-gray-700">Despliegue y administración de máquinas virtuales con <strong>VirtualBox y VMware</strong> sobre sistemas <strong>Linux / Kali Linux</strong> y <strong>Windows Server</strong> para pruebas seguras.</p>
@@ -746,7 +836,7 @@
 
         <div class="bg-white p-4 border-l-4 border-amber-500 rounded shadow-sm border border-gray-200">
           <div class="flex justify-between items-center mb-1 gap-2">
-            <h3 class="font-bold text-base sm:text-lg text-gray-900">⚙️ Automatización y Defensa Activa</h3>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900">Automatización y Defensa Activa</h3>
             <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded shrink-0">LISTO</span>
           </div>
           <p class="text-sm text-gray-700">Desarrollo de scripts de automatización y análisis en <strong>Bash</strong> y <strong>Python</strong>, validación segura de tokens de sesión y alta resiliencia ante incidentes críticos.</p>
@@ -769,7 +859,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="descarga-cv"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">📥 Descarga de Archivo - CV Oficial</span>
+      <span class="truncate">Descarga de Archivo - CV Oficial</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('descarga-cv')" title="Minimizar">_</div>
         <div class="xp-close-btn" onclick="closeWindow('descarga-cv')" title="Cerrar">X</div>
@@ -784,12 +874,12 @@
         </div>
       </div>
       <p class="text-sm sm:text-base text-gray-800 font-bold bg-white p-3.5 border-2 border-gray-300 text-center shadow-inner">
-        Pulsa abajo para descargar mi CV completo ⬇️
+        Descarga el currículum completo para consultarlo o compartirlo.
       </p>
     </div>
     <div class="bg-[#ece9d8] p-4 flex flex-col sm:flex-row justify-center gap-3 m-0">
       <a href="CV_Akil_Espadas_Jimenez.pdf" download="CV_Akil_Espadas_Jimenez.pdf" onclick="playSound('success')" class="px-6 py-2.5 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-sm sm:text-base font-bold text-black no-underline active:translate-y-[1px] cursor-pointer text-center flex items-center justify-center gap-2">
-        📥 Descargar CV en PDF
+        <svg class="ui-icon" aria-hidden="true"><use href="#ui-download"/></svg> Descargar CV en PDF
       </a>
       <button onclick="closeWindow('descarga-cv')" class="px-6 py-2.5 border-2 border-gray-400 bg-gray-100 shadow hover:bg-gray-200 text-sm sm:text-base font-bold active:translate-y-[1px] cursor-pointer">
         Cancelar
@@ -803,7 +893,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="terminal"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">💻 C:\WINDOWS\system32\Terminal_Sec.exe</span>
+      <span class="truncate">C:\WINDOWS\system32\Terminal_Sec.exe</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('terminal')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('terminal')" title="Maximizar">□</div>
@@ -835,7 +925,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="sobre-mi"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">📝 Sobre_Mi.txt - Bloc de notas</span>
+      <span class="truncate">Sobre_Mi.txt - Bloc de notas</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('sobre-mi')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('sobre-mi')" title="Maximizar">□</div>
@@ -874,7 +964,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="experiencia"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">💼 Experiencia.txt - Bloc de notas</span>
+      <span class="truncate">Experiencia.txt - Bloc de notas</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('experiencia')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('experiencia')" title="Maximizar">□</div>
@@ -915,7 +1005,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="educacion"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">🎓 Educacion.txt - Bloc de notas</span>
+      <span class="truncate">Educacion.txt - Bloc de notas</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('educacion')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('educacion')" title="Maximizar">□</div>
@@ -963,7 +1053,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="habilidades"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">⚡ Habilidades.txt - Stack Técnico, Ciberseguridad y Soft Skills</span>
+      <span class="truncate">Habilidades.txt - Stack Técnico, Ciberseguridad y Soft Skills</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('habilidades')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('habilidades')" title="Maximizar">□</div>
@@ -977,7 +1067,7 @@
         <!-- Bloque 1: Ciberseguridad y Redes -->
         <div class="bg-slate-900 text-white p-5 sm:p-6 border-2 border-blue-700 rounded shadow-md">
           <h3 class="font-bold text-lg sm:text-xl mb-4 text-cyan-400 flex items-center gap-2">
-            <span>🛡️ Ciberseguridad y Redes</span>
+            <span>Ciberseguridad y Redes</span>
           </h3>
           <ul class="space-y-3 text-sm sm:text-base">
             <li class="flex justify-between items-center border-b border-slate-700 pb-2 gap-2">
@@ -1002,7 +1092,7 @@
         <!-- Bloque 2: Sistemas Operativos y Virtualización -->
         <div class="bg-slate-900 text-white p-5 sm:p-6 border-2 border-emerald-700 rounded shadow-md">
           <h3 class="font-bold text-lg sm:text-xl mb-4 text-emerald-400 flex items-center gap-2">
-            <span>🖥️ Sistemas Operativos y Virtualización</span>
+            <span>Sistemas Operativos y Virtualización</span>
           </h3>
           <ul class="space-y-3 text-sm sm:text-base">
             <li class="flex justify-between items-center border-b border-slate-700 pb-2 gap-2">
@@ -1026,7 +1116,7 @@
 
         <!-- Bloque 3: Lenguajes de Programación -->
         <div class="bg-gray-50 p-5 sm:p-6 border border-gray-300 rounded shadow-sm">
-          <h3 class="font-bold text-lg sm:text-xl mb-4 text-gray-800">💻 Lenguajes de Programación</h3>
+          <h3 class="font-bold text-lg sm:text-xl mb-4 text-gray-800">Lenguajes de Programación</h3>
           <div class="space-y-4 text-sm sm:text-base">
             <div>
               <div class="flex justify-between mb-1"><span><strong>Java</strong></span><span class="font-bold text-green-700">Avanzado</span></div>
@@ -1057,7 +1147,7 @@
         
         <!-- Bloque 4: Herramientas y Software -->
         <div class="bg-gray-50 p-5 sm:p-6 border border-gray-300 rounded shadow-sm">
-          <h3 class="font-bold text-lg sm:text-xl mb-4 text-gray-800">🛠️ Herramientas y Software</h3>
+          <h3 class="font-bold text-lg sm:text-xl mb-4 text-gray-800">Herramientas y Software</h3>
           <div class="space-y-4 text-sm sm:text-base">
             <div>
               <div class="flex justify-between mb-1"><span><strong>GitHub / Git</strong></span><span class="font-bold text-blue-700">Uso diario</span></div>
@@ -1111,7 +1201,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="proyectos"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">📁 C:\Akil\MIS_PROYECTOS (Portfolio Completo)</span>
+      <span class="truncate">C:\Akil\MIS_PROYECTOS (Portfolio Completo)</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('proyectos')" title="Minimizar">_</div>
         <div class="xp-win-btn hidden sm:flex" onclick="toggleMaximize('proyectos')" title="Maximizar">□</div>
@@ -1182,7 +1272,7 @@
           <div>
             <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
               <h3 class="text-xl sm:text-2xl font-bold text-blue-800">Sist. Distribuidos (Alquiler Bicicletas)</h3>
-              <a href="https://github.com/AkilEspa/TysWebMio" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub 🔗</a>
+              <a href="https://github.com/AkilEspa/TysWebMio" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
             </div>
             <p class="text-base sm:text-lg text-gray-700 mb-4">Arquitectura distribuida para una plataforma de alquiler web. Integra una pasarela de pago funcional, simulador interactivo de tráfico en tiempo real y, lo más importante, validación segura de tokens de sesión para proteger las cuentas de los usuarios y las transacciones.</p>
           </div>
@@ -1202,7 +1292,7 @@
           <div>
             <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
               <h3 class="text-xl sm:text-2xl font-bold text-blue-800">Machine Learning (NLP y Text Mining)</h3>
-              <a href="https://github.com/Aitor42/0-AiDea" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub 🔗</a>
+              <a href="https://github.com/Aitor42/0-AiDea" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
             </div>
             <p class="text-base sm:text-lg text-gray-700 mb-4">Desarrollo de algoritmos de inteligencia artificial aplicados al Procesamiento de Lenguaje Natural (NLP). Se implementó un clasificador de texto multilingüe y modelos avanzados de modelado de temas (BERTopic) para la inferencia, agrupación y análisis de enormes volúmenes de texto.</p>
           </div>
@@ -1222,7 +1312,7 @@
           <div>
             <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
               <h3 class="text-xl sm:text-2xl font-bold text-blue-800">IPOKemon (C# y UWP)</h3>
-              <a href="https://github.com/AkilEspa/IPOKEMON" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub 🔗</a>
+              <a href="https://github.com/AkilEspa/IPOKEMON" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
             </div>
             <p class="text-base sm:text-lg text-gray-700 mb-4">Aplicación de escritorio completamente responsive programada en C# bajo la plataforma Universal Windows Platform (UWP). Fuerte enfoque en el diseño de interfaces UI/UX usando pautas de Fluent Design. Incorpora un minijuego de combate por turnos, animaciones fluidas y notificaciones nativas del SO.</p>
           </div>
@@ -1242,7 +1332,7 @@
           <div>
             <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
               <h3 class="text-xl sm:text-2xl font-bold text-blue-800">Compresor y Conversor Multimedia</h3>
-              <a href="https://github.com/AkilEspa/multimedia_lab" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub 🔗</a>
+              <a href="https://github.com/AkilEspa/multimedia_lab" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
             </div>
             <p class="text-base sm:text-lg text-gray-700 mb-4">Plataforma web potente para la gestión y manipulación masiva de archivos. Permite la conversión de distintos formatos y la reducción inteligente del peso de ficheros (imágenes, audios, vídeos y archivos ZIP). Además, el sistema genera dinámicamente reportes en PDF con las estadísticas de conversión.</p>
           </div>
@@ -1262,7 +1352,7 @@
           <div>
             <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
               <h3 class="text-xl sm:text-2xl font-bold text-blue-800">PeTracker (Visión Artificial)</h3>
-              <a href="https://github.com/JoseFelixBarbRoj/isi-PeTracker" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub 🔗</a>
+              <a href="https://github.com/JoseFelixBarbRoj/isi-PeTracker" target="_blank" rel="noopener" class="text-xs sm:text-sm bg-gray-200 border-2 border-gray-400 px-3 py-1 hover:bg-gray-300 font-bold shrink-0 text-black no-underline shadow">GitHub <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
             </div>
             <p class="text-base sm:text-lg text-gray-700 mb-4">Innovador proyecto basado en Inteligencia Artificial y Computer Vision. El sistema está diseñado para la clasificación visual automatizada y la búsqueda inteligente de mascotas perdidas, cruzando fotos subidas por los usuarios con bases de datos en tiempo real mediante reconocimiento de patrones.</p>
           </div>
@@ -1282,7 +1372,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="contacto"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">📧 Contacto.txt</span>
+      <span class="truncate">Contacto.txt</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('contacto')" title="Minimizar">_</div>
         <div class="xp-close-btn" onclick="closeWindow('contacto')" title="Cerrar">X</div>
@@ -1292,31 +1382,31 @@
       <h2 class="text-xl sm:text-2xl text-blue-900 font-bold mb-4 border-b-2 border-blue-200 pb-2">Información de Contacto Directo</h2>
       <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center gap-2">
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm text-gray-600 font-bold">📱 Teléfono Móvil:</p>
+          <p class="text-xs sm:text-sm text-gray-600 font-bold">Teléfono móvil</p>
           <span class="text-gray-900 text-lg sm:text-xl font-bold">665 198 920</span>
         </div>
-        <button onclick="copyToClipboard('665198920', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0">📋 Copiar</button>
+        <button onclick="copyToClipboard('665198920', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0"><svg class="ui-icon" aria-hidden="true"><use href="#ui-copy"/></svg> <span>Copiar</span></button>
       </div>
       <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center gap-2">
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm text-gray-600 font-bold">✉️ Correo Electrónico:</p>
+          <p class="text-xs sm:text-sm text-gray-600 font-bold">Correo electrónico</p>
           <a href="mailto:akil.espadas@gmail.com" class="text-blue-600 underline hover:text-blue-800 text-base sm:text-lg font-bold break-all">akil.espadas@gmail.com</a>
         </div>
-        <button onclick="copyToClipboard('akil.espadas@gmail.com', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0">📋 Copiar</button>
+        <button onclick="copyToClipboard('akil.espadas@gmail.com', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0"><svg class="ui-icon" aria-hidden="true"><use href="#ui-copy"/></svg> <span>Copiar</span></button>
       </div>
       <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center gap-2">
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm text-gray-600 font-bold">🐙 GitHub (Repositorios):</p>
-          <a href="https://github.com/AkilEspa" target="_blank" rel="noopener" class="text-gray-900 underline hover:text-blue-800 font-bold text-base sm:text-lg break-all">github.com/AkilEspa 🔗</a>
+          <p class="text-xs sm:text-sm text-gray-600 font-bold">GitHub</p>
+          <a href="https://github.com/AkilEspa" target="_blank" rel="noopener" class="text-gray-900 underline hover:text-blue-800 font-bold text-base sm:text-lg break-all">github.com/AkilEspa <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
         </div>
-        <button onclick="copyToClipboard('https://github.com/AkilEspa', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0">📋 Copiar</button>
+        <button onclick="copyToClipboard('https://github.com/AkilEspa', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0"><svg class="ui-icon" aria-hidden="true"><use href="#ui-copy"/></svg> <span>Copiar</span></button>
       </div>
       <div class="p-3 bg-gray-50 border border-gray-300 rounded flex justify-between items-center gap-2">
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm text-gray-600 font-bold">🔗 LinkedIn:</p>
-          <a href="https://www.linkedin.com/in/akil-espadas" target="_blank" rel="noopener" class="text-blue-600 underline hover:text-blue-800 font-bold text-base sm:text-lg break-all">linkedin.com/in/akil-espadas 🔗</a>
+          <p class="text-xs sm:text-sm text-gray-600 font-bold">LinkedIn</p>
+          <a href="https://www.linkedin.com/in/akil-espadas" target="_blank" rel="noopener" class="text-blue-600 underline hover:text-blue-800 font-bold text-base sm:text-lg break-all">linkedin.com/in/akil-espadas <svg class="ui-icon" aria-hidden="true"><use href="#ui-external"/></svg></a>
         </div>
-        <button onclick="copyToClipboard('https://www.linkedin.com/in/akil-espadas', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0">📋 Copiar</button>
+        <button onclick="copyToClipboard('https://www.linkedin.com/in/akil-espadas', this)" class="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 border border-blue-400 rounded text-xs font-bold text-blue-900 cursor-pointer shrink-0"><svg class="ui-icon" aria-hidden="true"><use href="#ui-copy"/></svg> <span>Copiar</span></button>
       </div>
     </div>
   </div>
@@ -1327,7 +1417,7 @@
     <div class="in-window-assistant-wrapper" data-win-assistant="akil"></div>
 
     <div class="xp-titlebar">
-      <span class="truncate">🎮 Akil.exe - Carrera hacia la Ciberseguridad</span>
+      <span class="truncate">Akil.exe - Carrera hacia la Ciberseguridad</span>
       <div class="flex gap-1">
         <div class="xp-win-btn" onclick="minimizeWindow('akil')" title="Minimizar">_</div>
         <div class="xp-close-btn" onclick="closeWindow('akil')" title="Cerrar">X</div>
@@ -1336,10 +1426,10 @@
     
     <div class="bg-[#ece9d8] text-xs sm:text-sm py-1.5 px-3 border-b border-white flex flex-wrap justify-between items-center text-gray-800 font-bold gap-2">
       <div class="flex gap-2 sm:gap-4">
-        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="initGame()">🔄 Reintentar</span>
-        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="alert('Salta los obstáculos con ESPACIO, Flecha ARRIBA o tocando la pantalla. ¡Atrapa los escudos azules flotantes para ganar +25 puntos extra!')">❓ Ayuda</span>
+        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="initGame()">Reintentar</span>
+        <span class="hover:bg-blue-600 hover:text-white px-2 py-1 cursor-pointer border border-transparent hover:border-white" onclick="alert('Salta los obstáculos con ESPACIO, Flecha ARRIBA o tocando la pantalla. ¡Atrapa los escudos azules flotantes para ganar +25 puntos extra!')">Ayuda</span>
       </div>
-      <span class="text-xs text-blue-900">🛡️ Escudo = +25 pts</span>
+      <span class="text-xs text-blue-900"><svg class="ui-icon" aria-hidden="true"><use href="#ui-shield"/></svg> Escudo = +25 pts</span>
     </div>
     
     <div class="bg-black p-2 flex-1 flex flex-col rounded-b-lg overflow-hidden">
@@ -1350,7 +1440,7 @@
           <h2 id="game-title" class="text-3xl sm:text-5xl font-bold mb-3 text-yellow-300 drop-shadow-md tracking-wider text-center">AKIL RUNNER</h2>
           <p id="game-subtitle" class="mb-6 text-sm sm:text-xl text-center px-2">Supera los hitos de tu carrera y atrapa escudos de seguridad</p>
           <button onclick="initGame()" class="px-6 py-2.5 sm:px-8 sm:py-3 bg-blue-600 hover:bg-blue-500 rounded font-bold border-2 border-white shadow-lg text-base sm:text-xl transition transform hover:scale-105 cursor-pointer">
-            ▶️ ¡Jugar! (Espacio / Tocar)
+            <svg class="ui-icon" aria-hidden="true"><use href="#ui-play"/></svg> Jugar (Espacio o toque)
           </button>
         </div>
       </div>
@@ -1377,7 +1467,7 @@
           <span>Mis Proyectos</span>
         </div>
         <div onclick="openWindow('antivirus'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold text-green-700">
-          <span class="text-lg">🛡️</span>
+          <span class="text-lg"><svg class="ui-icon" aria-hidden="true"><use href="#ui-shield"/></svg></span>
           <span>Akil Defender</span>
         </div>
         <div onclick="openWindow('terminal'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
@@ -1395,25 +1485,25 @@
       </div>
       <div class="w-1/2 bg-[#d3e5fa] border-l border-[#95bdee] p-2 space-y-1 text-xs text-[#00136b]">
         <div onclick="openWindow('sobre-mi'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
-          <span>📝 Sobre Mí</span>
+          <span>Sobre Mí</span>
         </div>
         <div onclick="openWindow('experiencia'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
-          <span>💼 Experiencia</span>
+          <span>Experiencia</span>
         </div>
         <div onclick="openWindow('educacion'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
-          <span>🎓 Educación</span>
+          <span>Educación</span>
         </div>
         <div onclick="openWindow('habilidades'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
-          <span>⚡ Habilidades</span>
+          <span>Habilidades</span>
         </div>
         <div onclick="openWindow('contacto'); toggleStartMenu()" class="flex items-center gap-2 p-2 hover:bg-[#2f71cd] hover:text-white rounded cursor-pointer font-bold">
-          <span>📧 Contacto</span>
+          <span>Contacto</span>
         </div>
       </div>
     </div>
     <div class="bg-gradient-to-r from-[#3a93ff] to-[#0058e6] p-2 flex justify-end gap-3 text-white text-xs font-bold">
       <button onclick="document.getElementById('welcome-screen').style.display='flex'; toggleStartMenu(); playSound('chord')" class="flex items-center gap-1 hover:bg-blue-700 px-2 py-1 rounded cursor-pointer">
-        <span>🔑 Pantalla Bienvenida</span>
+        <span>Volver a la bienvenida</span>
       </button>
     </div>
   </div>
@@ -1431,8 +1521,12 @@
 
     <!-- Bandeja del sistema (System Tray) -->
     <div class="bg-gradient-to-b from-[#139ee9] to-[#0f80d8] border-l border-[#1042af] px-2.5 sm:px-4 flex items-center gap-2.5 sm:gap-3 text-white text-xs sm:text-sm shadow-inner font-bold h-full shrink-0">
-      <span onclick="openWindow('antivirus')" class="cursor-pointer text-base hover:scale-110 transition" title="Abrir Akil Defender (Centro de Seguridad)">🛡️</span>
-      <span id="sound-toggle" onclick="toggleSound()" class="cursor-pointer text-base hover:scale-110 transition" title="Activar/Silenciar efectos de sonido">🔊</span>
+      <button type="button" class="tray-button" onclick="openWindow('antivirus')" aria-label="Abrir Akil Defender" title="Abrir Akil Defender">
+        <svg class="ui-icon" aria-hidden="true"><use href="#ui-shield"/></svg>
+      </button>
+      <button type="button" class="tray-button" id="sound-toggle" onclick="toggleSound()" aria-label="Efectos de sonido" aria-pressed="true" title="Silenciar efectos de sonido">
+        <svg class="ui-icon" aria-hidden="true"><use href="#ui-volume"/></svg>
+      </button>
       <span id="system-clock">12:00</span>
     </div>
   </footer>
@@ -1500,8 +1594,8 @@
       'educacion': 'Aquí puedes ver su <strong>formación en Ingeniería Informática (UCLM)</strong>, sus cursos y su próximo objetivo: el Máster en Ciberseguridad.',
       'habilidades': 'Este es su <strong>stack técnico</strong>: Kali Linux, Windows Server, Nmap, Wireshark, Packet Tracer, VirtualBox/VMware y programación.',
       'proyectos': 'Aquí tienes sus <strong>8 proyectos destacados</strong>, desde análisis de CVEs y redes seguras hasta desarrollo web e Inteligencia Artificial.',
-      'terminal': '¡Bienvenido a la <strong>Terminal Sec</strong>! Escribe comandos o pulsa los botones superiores para auditar el perfil de Akil.',
-      'antivirus': 'Este es <strong>Akil Defender</strong>. Pulsa <em>«Analizar Ahora»</em> para lanzar un escaneo de seguridad en tiempo real.',
+      'terminal': 'Escribe <strong>help</strong> o usa los botones de <strong>Terminal Sec</strong> para consultar el perfil desde una consola simulada.',
+      'antivirus': '<strong>Akil Defender</strong> presenta las áreas de ciberseguridad de Akil. Pulsa <em>«Iniciar simulación»</em> para ver la demostración.',
       'descarga-cv': 'Desde aquí puedes <strong>descargar el CV completo en PDF</strong> de Akil listo para guardar en tu dispositivo.',
       'contacto': '¿Quieres contactar con él? Aquí tienes su <strong>teléfono, correo, GitHub y LinkedIn</strong> con botones para copiarlos en un clic.',
       'akil': '¡Minijuego <strong>Akil Runner</strong>! Salta obstáculos con Espacio o tocando la pantalla y atrapa los escudos azules.'
@@ -1642,7 +1736,10 @@
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      document.getElementById('sound-toggle').innerText = soundEnabled ? '🔊' : '🔇';
+      const button = document.getElementById('sound-toggle');
+      button.setAttribute('aria-pressed', String(soundEnabled));
+      button.title = soundEnabled ? 'Silenciar efectos de sonido' : 'Activar efectos de sonido';
+      button.querySelector('use').setAttribute('href', soundEnabled ? '#ui-volume' : '#ui-volume-muted');
       if (soundEnabled) playSound('click');
     }
 
@@ -1682,16 +1779,16 @@
     const openWindows = new Set();
 
     const windowTitles = {
-      'sobre-mi': '📝 Sobre_Mi.txt',
-      'experiencia': '💼 Experiencia.txt',
-      'educacion': '🎓 Educacion.txt',
-      'habilidades': '⚡ Habilidades.txt',
-      'proyectos': '📁 MIS_PROYECTOS',
-      'contacto': '📧 Contacto.txt',
-      'descarga-cv': '📥 Descargar CV',
-      'akil': '🎮 Akil.exe',
-      'terminal': '💻 Terminal_Sec.exe',
-      'antivirus': '🛡️ Akil Defender'
+      'sobre-mi': 'Sobre_Mi.txt',
+      'experiencia': 'Experiencia.txt',
+      'educacion': 'Educacion.txt',
+      'habilidades': 'Habilidades.txt',
+      'proyectos': 'MIS_PROYECTOS',
+      'contacto': 'Contacto.txt',
+      'descarga-cv': 'Descargar CV',
+      'akil': 'Akil.exe',
+      'terminal': 'Terminal_Sec.exe',
+      'antivirus': 'Akil Defender'
     };
     
     function openWindow(id) {
@@ -1848,15 +1945,16 @@
       btn.classList.add('opacity-60');
 
       const steps = [
-        { p: 25, text: 'Escaneando puertos abiertos y topología de red (Nmap / Packet Tracer)...' },
-        { p: 50, text: 'Inspeccionando tráfico y paquetes de red (Wireshark)...' },
-        { p: 75, text: 'Verificando entornos Kali Linux, Windows Server y VirtualBox/VMware...' },
-        { p: 100, text: 'Auditoría de vulnerabilidades (CVE-41892) y mitigación completada.' }
+        { p: 25, text: 'Redes y topología · Nmap y Packet Tracer' },
+        { p: 50, text: 'Análisis de tráfico · Wireshark' },
+        { p: 75, text: 'Sistemas y virtualización · Kali Linux, Windows Server, VirtualBox y VMware' },
+        { p: 100, text: 'Análisis y mitigación de vulnerabilidades' }
       ];
 
       let i = 0;
       bar.style.width = '5%';
       percent.innerText = '5%';
+      status.textContent = 'Preparando la demostración…';
 
       const interval = setInterval(() => {
         if (i < steps.length) {
@@ -1867,7 +1965,7 @@
         } else {
           clearInterval(interval);
           playSound('success');
-          result.innerText = '✅ Análisis finalizado: 0 amenazas encontradas. Perfil técnico de Akil Espadas 100% verificado y protegido.';
+          result.textContent = 'Demostración completada. Consulta Habilidades.txt y Mis Proyectos para ver cómo se aplican estas herramientas.';
           result.classList.remove('hidden');
           btn.disabled = false;
           btn.classList.remove('opacity-60');
@@ -1993,28 +2091,58 @@
       });
     });
 
-    // --- ASISTENTE ESCRITORIO TIPS ---
-    const tips = [
-      "🛡️ Pulsa el escudo en la esquina inferior derecha para abrir Akil Defender y lanzar un escaneo de seguridad.",
-      "🥋 ¿Sabías que Akil tiene el Cinturón Marrón de Karate y título de Buceo Open Water? ¡Disciplina total!",
-      "💻 Abre Habilidades.txt para ver su experiencia con Kali Linux, Windows Server, Nmap, Wireshark y VirtualBox.",
-      "💬 Al abrir cualquier ventana apareceré fuera de ella arriba a la derecha con un bocadillo para no estorbar.",
-      "🐙 En Contacto.txt tienes acceso directo a su GitHub (github.com/AkilEspa), LinkedIn, correo y teléfono."
+    // --- CONSEJOS DE CLIPPY EN EL ESCRITORIO ---
+    const desktopTips = [
+      { title: 'Explora el escritorio', text: 'Toca un icono en móvil o haz doble clic en ordenador. Usa los consejos para saber qué encontrarás en cada sección.' },
+      { title: 'MIS_PROYECTOS', text: 'Explora ocho proyectos con capturas y sus tecnologías. En algunos puedes consultar el código en GitHub.', windowId: 'proyectos' },
+      { title: 'Descargar_CV', text: 'Guarda el currículum completo en PDF para consultarlo o compartirlo.', windowId: 'descarga-cv' },
+      { title: 'Sobre_Mi.txt', text: 'Conoce el perfil personal de Akil, su nivel de inglés y sus actividades deportivas y de voluntariado.', windowId: 'sobre-mi' },
+      { title: 'Experiencia.txt', text: 'Consulta sus funciones en instalación y montaje, gestión agrícola y atención y cuidado.', windowId: 'experiencia' },
+      { title: 'Educacion.txt', text: 'Consulta el grado de Ingeniería Informática en la UCLM y los cursos complementarios.', windowId: 'educacion' },
+      { title: 'Habilidades.txt', text: 'Revisa sus conocimientos en programación, redes, sistemas y virtualización, además de sus competencias de trabajo en equipo.', windowId: 'habilidades' },
+      { title: 'Contacto.txt', text: 'Encuentra su correo, teléfono, LinkedIn y GitHub. Puedes copiar cualquiera de estos datos.', windowId: 'contacto' },
+      { title: 'Terminal_Sec.exe', text: 'Consulta el perfil en una consola simulada. Escribe help para ver comandos como whoami, skills y proyectos.', windowId: 'terminal' },
+      { title: 'Akil Defender', text: 'El escudo de la barra inferior abre una demostración que resume sus conocimientos de ciberseguridad.', windowId: 'antivirus' },
+      { title: 'Akil.exe', text: 'Abre Akil Runner. Salta con Espacio, la flecha hacia arriba o un toque y recoge los escudos para sumar puntos.', windowId: 'akil' },
+      { title: 'Papelera', text: 'Ábrela para descubrir un guiño al escritorio clásico de Windows.' },
+      { title: 'Inicio y accesos rápidos', text: 'Desde Inicio puedes abrir las secciones o volver a la bienvenida. En ordenador, el panel derecho reúne los accesos más usados.' },
+      { title: 'Ventanas abiertas', text: 'Puedes minimizar una ventana y recuperarla pulsando su pestaña en la barra inferior.' },
+      { title: 'Efectos de sonido', text: 'El altavoz, junto al reloj, permite activar o silenciar los sonidos del escritorio.' }
     ];
-    let currentTip = 0;
-    function nextAssistantTip() {
-      currentTip = (currentTip + 1) % tips.length;
-      document.getElementById('assistant-text').innerText = tips[currentTip];
+    let desktopTipIndex = 0;
+
+    function renderDesktopTip() {
+      const { title, text, windowId } = desktopTips[desktopTipIndex];
+      document.getElementById('assistant-tip-title').textContent = title;
+      document.getElementById('assistant-text').textContent = text;
+      const openButton = document.getElementById('assistant-tip-open');
+      openButton.hidden = !windowId;
+      openButton.setAttribute('aria-label', 'Abrir ' + title);
+    }
+
+    function changeDesktopTip(direction) {
+      desktopTipIndex = (desktopTipIndex + direction + desktopTips.length) % desktopTips.length;
+      renderDesktopTip();
       playSound('click');
     }
 
+    function openDesktopTip() {
+      const { windowId } = desktopTips[desktopTipIndex];
+      if (windowId) openWindow(windowId);
+    }
+
     // --- COPIAR AL PORTAPAPELES ---
-    function copyToClipboard(text, btn) {
-      navigator.clipboard.writeText(text);
-      const original = btn.innerText;
-      btn.innerText = '✅ ¡Copiado!';
-      playSound('success');
-      setTimeout(() => btn.innerText = original, 1800);
+    async function copyToClipboard(text, button) {
+      const label = button.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'Copiado';
+        playSound('success');
+      } catch {
+        label.textContent = 'No se pudo copiar';
+      }
+      clearTimeout(button.copyFeedbackTimeout);
+      button.copyFeedbackTimeout = setTimeout(() => label.textContent = 'Copiar', 1800);
     }
 
     // --- TERMINAL INTERACTIVA DE CIBERSEGURIDAD ---
@@ -2061,10 +2189,10 @@
       } else if (cmd.includes('scan')) {
         res.innerHTML = `
           <span class="text-cyan-300">Iniciando Nmap 7.94 sobre objetivo: Akil_Espadas...</span><br>
-          [✔] PUERTO 22/TCP (SSH - Resiliencia Técnica): <span class="text-green-400 font-bold">ABIERTO (Alta tolerancia al estrés)</span><br>
-          [✔] PUERTO 80/TCP (Desarrollo Web & Java/Python/Bash): <span class="text-green-400 font-bold">ABIERTO</span><br>
-          [✔] PUERTO 443/TCP (Wireshark, Nmap, Packet Tracer & CVE-41892): <span class="text-green-400 font-bold">VERIFICADO</span><br>
-          [✔] SISTEMAS: <span class="text-yellow-300">Linux / Kali Linux, Windows Server, VirtualBox / VMware</span><br>
+          [OK] PUERTO 22/TCP (SSH - Resiliencia Técnica): <span class="text-green-400 font-bold">ABIERTO (Alta tolerancia al estrés)</span><br>
+          [OK] PUERTO 80/TCP (Desarrollo Web & Java/Python/Bash): <span class="text-green-400 font-bold">ABIERTO</span><br>
+          [OK] PUERTO 443/TCP (Wireshark, Nmap, Packet Tracer & CVE-41892): <span class="text-green-400 font-bold">VERIFICADO</span><br>
+          [OK] SISTEMAS: <span class="text-yellow-300">Linux / Kali Linux, Windows Server, VirtualBox / VMware</span><br>
           <span class="text-green-400 font-bold">Resultado: Candidato 100% apto para incorporación inmediata.</span>
         `;
       } else if (cmd.includes('skills')) {
@@ -2104,6 +2232,7 @@
     const JUMP_FORCE = 11.5;
     const GROUND_HEIGHT = 50;
     const BASE_SPEED = 6;
+    const bonusShield = new Path2D('M12 2 21 6v5c0 5-3 8-9 12-6-4-9-7-9-12V6Z');
 
     const akil = {
       x: 70,
@@ -2176,7 +2305,7 @@
         highScore = Math.floor(score);
         localStorage.setItem('akilHighScoreXP', highScore);
         scoreElement.innerText = highScore;
-        subtitle.innerText += " - 🏆 ¡NUEVO RÉCORD!";
+        subtitle.innerText += ' · Nuevo récord';
       }
     }
 
@@ -2331,8 +2460,14 @@
         let b = bonuses[i];
         b.x -= currentSpeed;
         if (!b.collected) {
-          ctx.font = '24px sans-serif';
-          ctx.fillText('🛡️', b.x, b.y + 20);
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.fillStyle = '#2563eb';
+          ctx.strokeStyle = '#dbeafe';
+          ctx.lineWidth = 1.5;
+          ctx.fill(bonusShield);
+          ctx.stroke(bonusShield);
+          ctx.restore();
 
           if (
             pBox.x < b.x + b.size &&
@@ -2407,6 +2542,7 @@
 
     // Inicializar Clippy animado al cargar
     initAssistants();
+    renderDesktopTip();
   </script>
 </body>
 </html>
